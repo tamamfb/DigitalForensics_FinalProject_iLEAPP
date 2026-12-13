@@ -8,7 +8,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 
 | Bagian | Pemilik | Status |
 |---|---|---|
-| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah diuji maintainer di 10 image dan semua CI lulus. Tiga ronde review otomatis (7 catatan) semua sudah ditindaklanjuti. Menunggu keputusan maintainer |
+| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah diuji maintainer di 10 image dan semua CI lulus. Tiga ronde review otomatis (7 catatan) sudah ditindaklanjuti dan perbaikannya diterima maintainer. Menunggu merge |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
 | PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
@@ -285,6 +285,8 @@ Waktu dalam WIB, 13 Desember 2026.
 | 20.47 | Maintainer menulis di PR bahwa parser sudah ia uji di 10 image (iOS 14.3 sampai 26.5.2) dan semua barisnya cocok. Ia juga menjawab keempat catatan review sebelumnya. Semua 30 pemeriksaan CI lulus |
 | 20.56 | Review otomatis ketiga dijalankan pada commit maintainer `f8bdca2` dan memberi 3 catatan |
 | 21.01 | Commit perbaikan `125242b` di-push ke branch yang sama |
+| 21.09 | Maintainer membalas catatan no. 5, 6, dan 7 dengan "Not changing this one", karena kasusnya tidak muncul di 11 image yang ia jalankan. Saat itu ia belum melihat commit `125242b` |
+| 21.37 | Maintainer meralat: ia menyatakan perbaikan di `125242b` benar dan akan dipertahankan, dan hasil di image yang ia jalankan ulang tidak berubah. Semua 30 pemeriksaan CI lulus untuk `125242b` |
 
 Catatan review pertama dan tindak lanjutnya:
 
@@ -326,9 +328,11 @@ Catatan review ketiga (pada commit maintainer `f8bdca2`) dan tindak lanjutnya:
 
 Ketiga tes baru gagal pada `f8bdca2` (2 error, 1 hasil salah) dan lulus setelah perbaikan. `notes` juga ditambah satu kalimat untuk kedua kasus kosong itu. Di dataset Jess ketiga kasus ini tidak muncul. Hasil run ulang (`output/photosChangeHistory_06`) tetap 202 baris dan cocok dengan query SQL. Hash dataset setelah run tetap sama.
 
-Status terakhir: menunggu pemeriksaan otomatis untuk commit `125242b` dan keputusan maintainer. Tanggapan selanjutnya dicatat di tabel ini.
+Awalnya maintainer menolak ketiga catatan itu karena kasusnya tidak ada di image yang ia uji. Pesan itu bersilangan dengan commit kami. Setelah melihat `125242b`, ia menerima perbaikannya. Tidak ada perubahan kode yang diminta lagi.
 
-Screenshot yang perlu diambil untuk bagian ini: halaman PR, ketujuh catatan review, komentar maintainer, dan daftar commit (termasuk commit maintainer).
+Status terakhir (13 Desember 2026, 21.37 WIB): PR masih Open, 30 pemeriksaan CI lulus, dan maintainer sudah menerima isi PR beserta perbaikan kami. Yang tersisa tinggal merge oleh maintainer. Tanggapan selanjutnya dicatat di tabel ini.
+
+Screenshot yang perlu diambil untuk bagian ini: halaman PR, ketujuh catatan review, ketiga komentar maintainer (termasuk ralat pukul 21.37), dan daftar commit (termasuk commit maintainer).
 
 ## 7. PR B: Asset Changes (Dapunta)
 
