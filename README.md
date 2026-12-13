@@ -8,7 +8,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 
 | Bagian | Pemilik | Status |
 |---|---|---|
-| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, mendapat 2 catatan review otomatis, sudah diperbaiki, menunggu review berikutnya |
+| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah dua kali mendapat review otomatis (masing-masing 2 catatan), semua sudah diperbaiki, menunggu review berikutnya |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
 | PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
@@ -186,8 +186,8 @@ File `-wal` harus ikut dibaca. Tanpa file itu, database Main hanya menampilkan 1
 |---|---|
 | Pull request | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111) |
 | Branch | `tamamfb:feat/photos-change-history` |
-| Commit | `45474d7` (kiriman pertama), `2e7a2a5` (perbaikan setelah review) |
-| File baru | `scripts/artifacts/photosChangeHistory.py` (141 baris), `admin/test/scripts/test_photos_change_history.py` (163 baris), data uji, dan snapshot hasil |
+| Commit | `45474d7` (kiriman pertama), `2e7a2a5` (perbaikan review pertama), `f914fb0` (perbaikan review kedua) |
+| File baru | `scripts/artifacts/photosChangeHistory.py` (149 baris), `admin/test/scripts/test_photos_change_history.py` (181 baris), data uji, dan snapshot hasil |
 
 ### 6.1 Desain
 
@@ -196,7 +196,7 @@ Satu baris per transaksi riwayat, dari kedua database:
 | Kolom | Sumber |
 |---|---|
 | Timestamp | `ATRANSACTION.ZTIMESTAMP`, waktu Core Data diubah ke UTC |
-| Library | `Main`, atau `Syndication` kalau path database ada di dalam `Syndication.photoslibrary` |
+| Library | `Syndication` kalau path database di dalam image diakhiri `Syndication.photoslibrary/database/Photos.sqlite`, selain itu `Main` |
 | Transaction Row | `ATRANSACTION.Z_PK` |
 | Client in Context Name | Nama setelah `PhotoKit changes: ` di nama konteks, kosong untuk konteks lain |
 | Context Name (as stored) | Teks yang dirujuk `ZCONTEXTNAMETS` |
@@ -210,7 +210,8 @@ Keputusan teknis:
 
 - Modul memeriksa keberadaan tabel, bukan versi iOS, jadi tidak menambah pesan "Unsupported version" baru.
 - Kolom yang tidak ada di versi database lain diisi kosong lewat `null_absent_columns`.
-- Label `Library` ditentukan dari path di dalam image. Path lengkap di laptop pemeriksa tidak dipakai, karena nama folder di laptop bisa saja memuat kata "Syndication".
+- Label `Library` ditentukan dari path di dalam image. Path lengkap di laptop pemeriksa tidak dipakai, karena nama folder di laptop bisa saja memuat kata "Syndication". Yang dicocokkan adalah akhiran path secara utuh, jadi folder induk yang namanya kebetulan memuat kata itu tidak mengubah label.
+- Teks konteks, Bundle ID, Process, dan nama entitas dicari lewat tabel rujukan. Baris rujukan yang tidak punya kunci dilewati, supaya rujukan yang kosong tetap kosong dan tidak mendapat teks yang salah.
 - `ZAUTHORTS` dan `ZCOLUMNS` tidak ditampilkan karena artinya belum terbukti.
 - Angka 0 berarti tabel perubahan terbaca dan memang tidak ada perubahan. Kalau tabelnya tidak bisa dibaca, kolom hitungan dikosongkan supaya tidak terbaca sebagai "tidak ada perubahan".
 
@@ -251,7 +252,7 @@ Query SQL pembanding ditulis terpisah dari kode parser. Parser menghitung lewat 
 
 | Tes | Hasil |
 |---|---|
-| 11 unit test dengan database buatan: hitungan, teks kosong, waktu kosong, konteks PhotoKit, jenis objek tidak dikenal, urutan dua library, database tanpa tabel, kolom yang hilang, hitungan kosong tanpa `ACHANGE` atau tanpa kolom `ZCHANGETYPE`, dan dua database Main yang dibedakan Source File | Lulus |
+| 13 unit test dengan database buatan: hitungan, teks kosong, waktu kosong, konteks PhotoKit, jenis objek tidak dikenal, urutan dua library, database tanpa tabel, kolom yang hilang, hitungan kosong tanpa `ACHANGE` atau tanpa kolom `ZCHANGETYPE`, dua database Main yang dibedakan Source File, folder induk bernama mirip Syndication, dan tabel teks tanpa kolom `Z_PK` | Lulus |
 | Test case `casejess_ios15` dari dataset (data uji 3,9 MB) | Lulus, 202 baris |
 | pylint `--disable=C,R` | 10.00/10 |
 | Pemeriksaan CI repo (bahasa klaim, deskripsi, path, source path, path lokal, kategori, keamanan HTML, waktu file) | Lulus |
@@ -268,8 +269,10 @@ Waktu dalam WIB, 13 Desember 2026.
 | 13.42 | Fork `tamamfb/iLEAPP` dibuat, branch di-push, PR [#3111](https://github.com/abrignoni/iLEAPP/pull/3111) dibuka ke `abrignoni/iLEAPP`. 30 pemeriksaan otomatis lulus |
 | 14.12 | Review otomatis iLEAPP (lewat akun maintainer, ditandai *Automated review by OpenAI Codex*) memberi 2 catatan di `photosChangeHistory.py` |
 | 14.18 | Commit perbaikan `2e7a2a5` di-push ke branch yang sama, sehingga PR #3111 otomatis memuat perbaikannya |
+| 19.48 | Review otomatis kedua dijalankan pada commit `2e7a2a5` dan memberi 2 catatan baru |
+| 20.00 | Commit perbaikan `f914fb0` di-push ke branch yang sama |
 
-Catatan review dan tindak lanjutnya:
+Catatan review pertama dan tindak lanjutnya:
 
 | No | Catatan reviewer (diringkas) | Penilaian kami | Perbaikan |
 |---|---|---|---|
@@ -280,9 +283,18 @@ Ketiga tes baru gagal pada kode kiriman pertama dan lulus setelah perbaikan, jad
 
 Snapshot data uji direkam ulang. Di Windows, Source File tertulis dengan `\`, sedangkan pemeriksaan otomatis GitHub berjalan di Linux dan membandingkan garis miring apa adanya. Karena itu path di snapshot ditulis dengan `/`, bentuk yang dihasilkan Linux. Di Windows bentuk ini tetap dianggap sama.
 
-Status terakhir: menunggu pemeriksaan otomatis untuk commit kedua dan review berikutnya. Tanggapan selanjutnya dicatat di tabel ini.
+Catatan review kedua dan tindak lanjutnya:
 
-Screenshot yang perlu diambil untuk bagian ini: halaman PR, kedua catatan review, dan daftar commit setelah perbaikan.
+| No | Catatan reviewer (diringkas) | Penilaian kami | Perbaikan |
+|---|---|---|---|
+| 3 | Label Syndication diberikan kalau path mengandung teks `Syndication.photoslibrary/`. Database Main di folder seperti `copy/OldSyndication.photoslibrary/PhotoData/Photos.sqlite` cocok dengan pola Main, tetapi ikut berlabel Syndication | Benar. Pengecekan substring tidak memperhatikan batas nama folder | Label Syndication hanya dipakai kalau path diakhiri `/Syndication.photoslibrary/database/Photos.sqlite`. Ditambah 1 tes |
+| 4 | Kalau `ATRANSACTIONSTRING` tidak punya kolom `Z_PK`, kolom itu dibaca sebagai NULL, sehingga semua teks menumpuk di kunci `None`. Transaksi dengan rujukan kosong lalu mendapat teks terakhir yang tidak berhubungan | Benar. Hal yang sama juga berlaku untuk pembacaan nama entitas dari `Z_PRIMARYKEY` | Baris rujukan tanpa kunci dilewati, untuk kedua tabel. Ditambah 1 tes |
+
+Kedua tes baru gagal pada commit `2e7a2a5` dan lulus setelah perbaikan. Di dataset Jess kedua kasus ini tidak muncul, karena path-nya normal dan kolom `Z_PK` ada. Hasil run ulang (`output/photosChangeHistory_05`) tetap 202 baris, cocok dengan query SQL (Main 155, Syndication 47, selisih 0), dan isi TSV sama dengan run sebelumnya. Snapshot data uji tidak perlu direkam ulang karena isinya tidak berubah. Hash dataset setelah run tetap sama.
+
+Status terakhir: menunggu pemeriksaan otomatis untuk commit ketiga dan review berikutnya. Tanggapan selanjutnya dicatat di tabel ini.
+
+Screenshot yang perlu diambil untuk bagian ini: halaman PR, keempat catatan review, dan daftar commit setelah perbaikan.
 
 ## 7. PR B: Asset Changes (Dapunta)
 
@@ -447,7 +459,7 @@ Yang dikerjakan dengan bantuan Claude:
 - Menulis kode parser `photosChangeHistory.py` dan tesnya, `test_photos_change_history.py`
 - Membuat data uji dari dataset, menjalankan pemeriksaan repo iLEAPP, dan mencocokkan hasil parser dengan query SQL
 - Menyusun draf deskripsi PR A, membuat commit, fork, dan mengirim PR A atas perintah Tamam
-- Menilai dua catatan review, memperbaiki kode dan tes, lalu push perbaikan atas perintah Tamam
+- Menilai empat catatan review dari dua ronde review otomatis, memperbaiki kode dan tes, lalu push perbaikan atas perintah Tamam
 - Menyiapkan repo bersama ini dan menulis README
 
 Yang diputuskan dan dikerjakan anggota kelompok:
