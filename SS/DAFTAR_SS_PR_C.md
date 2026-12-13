@@ -19,10 +19,10 @@ Set-Location "$FP\iLEAPP-dev"
 ## C-01: branch dan file yang diubah
 
 ```powershell
-git branch --show-current; git diff --stat upstream/main
+git branch --show-current; git log --oneline -1; git diff --stat upstream/main...HEAD
 ```
 
-Yang harus terlihat: branch `fix/photos-version-message` dan 8 file `Ph*.py`. Kalau sudah di-commit, file tes baru juga ikut terlihat.
+Yang harus terlihat: branch `fix/photos-version-message`, commit `9f378b4`, dan 9 file (8 file `Ph*.py` dan file tes baru).
 
 ## C-02: log sebelum perubahan
 

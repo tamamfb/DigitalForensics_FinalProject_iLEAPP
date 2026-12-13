@@ -562,6 +562,10 @@ Aturan perubahan:
 | `Ph126iOS26REFforAssetAnalysis.py` | 6 | 3 | iOS 26 to 27 |
 | **Total** | **33** | **17** | |
 
+Branch PR C berisi satu commit (`9f378b4`) dengan 9 file: 8 modul yang diubah dan satu file tes baru.
+
+![Branch, commit, dan daftar file yang diubah di PR C](SS/C-01.png)
+
 ### 8.2 Hasil
 
 iLEAPP dijalankan dua kali pada image yang sama dengan profil `pesan.ilprofile` (16 artefak: 14 artefak yang diubah dan berlaku untuk image ini, ditambah Ph095.1 dan Ph095.2 sebagai pembanding).
@@ -573,6 +577,18 @@ iLEAPP dijalankan dua kali pada image yang sama dengan profil `pesan.ilprofile` 
 | Baris Ph095.1 | 33 | 33 |
 
 Log: [pesan_sebelum.log](dokumentasi/log/pesan_sebelum.log) dan [pesan_sesudah.log](dokumentasi/log/pesan_sesudah.log).
+
+Sebelum perubahan, log memuat 14 pesan "Unsupported version":
+
+![Jumlah dan contoh pesan lama di log sebelum perubahan](SS/C-02.png)
+
+Sesudah perubahan, pesan lama tidak muncul lagi dan digantikan 14 pesan baru:
+
+![Jumlah pesan lama dan baru serta contoh pesan baru di log sesudah perubahan](SS/C-03.png)
+
+Modul untuk iOS 15 tetap menghasilkan 33 baris, sama seperti sebelum perubahan:
+
+![Laporan Ph095.1 dengan 33 entri setelah perubahan](SS/C-04.png)
 
 Contoh pesan untuk Ph096.1:
 
@@ -595,6 +611,8 @@ Sesudah: Ph096.1 reads iOS 16 only. This extraction is iOS 15.0.2, so PhotoData-
 
 Log lengkap: [tes_PR_C.txt](dokumentasi/log/tes_PR_C.txt).
 
+![Hasil tes unit dan pylint untuk PR C](SS/C-05.png)
+
 Masih ada 26 modul lain di iLEAPP yang memakai pesan "Unsupported version". Modul tersebut di luar lingkup PR C dan dibiarkan untuk perubahan terpisah.
 
 ### 8.4 Status PR
@@ -608,9 +626,9 @@ Waktu dalam WIB, 14 Desember 2026.
 
 Saat PR dibuka, pemeriksaan otomatis langsung berjalan dan GitHub menyatakan PR bisa di-merge tanpa konflik.
 
-Pada 14 Desember 2026 pukul 02.19 WIB, 30 dari 30 pemeriksaan otomatis lulus dan pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot iLEAPP meminta data uji untuk modul yang diubah. Menurut bot itu sendiri, permintaan ini tidak menghalangi review: untuk tujuh modul, maintainer dapat membuat data uji dari image miliknya, sedangkan image kami (iOS 15) tidak memiliki data untuk Ph126. PR masih menunggu review maintainer.
+Pada 14 Desember 2026 pukul 02.37 WIB, 30 dari 30 pemeriksaan otomatis lulus dan pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot iLEAPP meminta data uji untuk modul yang diubah. Menurut bot itu sendiri, permintaan ini tidak menghalangi review: untuk tujuh modul, maintainer dapat membuat data uji dari image miliknya, sedangkan image kami (iOS 15) tidak memiliki data untuk Ph126. PR masih menunggu review maintainer.
 
-Cara mengambil screenshot untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
+Screenshot halaman PR #3123 (C-06) diambil setelah ada review dari maintainer. Cara mengambil semua screenshot bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
 
 ## 9. Kenapa PR A dan PR B tidak bentrok
 
