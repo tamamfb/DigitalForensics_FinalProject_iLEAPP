@@ -1,0 +1,31 @@
+Belum di-commit (branch feat/photos-asset-changes, dari upstream 7f43f59f)
+== unit test
+test_absent_tombstone_columns_read_as_blank (test_photos_asset_changes.TestPhotosAssetChanges.test_absent_tombstone_columns_read_as_blank) ... ok
+test_both_libraries_in_time_order (test_photos_asset_changes.TestPhotosAssetChanges.test_both_libraries_in_time_order) ... ok
+test_change_types_labelled (test_photos_asset_changes.TestPhotosAssetChanges.test_change_types_labelled) ... ok
+test_change_without_transaction (test_photos_asset_changes.TestPhotosAssetChanges.test_change_without_transaction) ... ok
+test_deleted_asset_kept_with_blank_details (test_photos_asset_changes.TestPhotosAssetChanges.test_deleted_asset_kept_with_blank_details) ... ok
+test_insert_row_with_asset_details (test_photos_asset_changes.TestPhotosAssetChanges.test_insert_row_with_asset_details) ... ok
+test_many_changes_of_one_asset (test_photos_asset_changes.TestPhotosAssetChanges.test_many_changes_of_one_asset) ... ok
+test_missing_time_stays_blank (test_photos_asset_changes.TestPhotosAssetChanges.test_missing_time_stays_blank) ... ok
+test_only_asset_entity (test_photos_asset_changes.TestPhotosAssetChanges.test_only_asset_entity) ... ok
+test_store_without_history_or_asset_entity (test_photos_asset_changes.TestPhotosAssetChanges.test_store_without_history_or_asset_entity) ... ok
+test_tombstone_text_number_and_binary (test_photos_asset_changes.TestPhotosAssetChanges.test_tombstone_text_number_and_binary) ... ok
+test_without_asset_tables (test_photos_asset_changes.TestPhotosAssetChanges.test_without_asset_tables) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.287s
+
+OK
+== test case
+
+Test case comparison complete: PASS=1
+== pylint
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+== pemeriksaan repo (12.1)
+check_claim_language, check_artifact_descriptions, check_artifact_paths, check_source_path, check_source_file_column, check_report_local_paths, check_new_categories: semua lulus
+== seluruh tes repo (Windows)
+Ran 3103 tests: failures=150, errors=272, skipped=86
+Tidak ada kegagalan yang menyebut photosAssetChanges; sebagian besar PermissionError (file terkunci di Windows), sama dengan baseline Tamam (151 failures, 262 errors)
+== run iLEAPP penuh tanpa -m
+1520 modul dimuat tanpa nama artefak bentrok; Found 154 records for Photos.sqlite - Asset Changes; tanpa Traceback

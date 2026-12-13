@@ -286,17 +286,117 @@ Screenshot yang perlu diambil untuk bagian ini: halaman PR, kedua catatan review
 
 ## 7. PR B: Asset Changes (Dapunta)
 
-*Diisi Dapunta, dengan susunan yang sama seperti bagian 6. Target dari [RENCANA_KERJA.md](RENCANA_KERJA.md) bagian 10.2: 154 baris (13 Insert, 141 Update) dari database Main dan 0 dari Syndication.*
+| | |
+|---|---|
+| Pull request | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112) |
+| Branch | `DapuntaRatya:feat/photos-asset-changes` |
+| Commit | `2840009` (kiriman pertama) |
+| File baru | `scripts/artifacts/photosAssetChanges.py` (168 baris), `admin/test/scripts/test_photos_asset_changes.py` (173 baris), data uji, dan snapshot hasil |
 
 ### 7.1 Desain
 
+Satu baris per perubahan (`ACHANGE`) yang jenis objeknya `Asset`, dari kedua database:
+
+| Kolom | Sumber |
+|---|---|
+| Timestamp | `ATRANSACTION.ZTIMESTAMP` dari transaksi perubahan itu, waktu Core Data diubah ke UTC |
+| Library | `Main`, atau `Syndication` kalau path database ada di dalam `Syndication.photoslibrary` |
+| Change Type | `ACHANGE.ZCHANGETYPE`: 0 Insert, 1 Update, 2 Delete (`NSPersistentHistoryChangeType`). Nilai lain ditampilkan apa adanya |
+| Asset Row ID | `ACHANGE.ZENTITYPK`, nomor baris foto atau video di `ZASSET` |
+| File Name | `ZASSET.ZFILENAME` |
+| Directory | `ZASSET.ZDIRECTORY` |
+| Original File Name | `ZADDITIONALASSETATTRIBUTES.ZORIGINALFILENAME` |
+| Asset UUID | `ZASSET.ZUUID` |
+| Client in Context Name | Nama setelah `PhotoKit changes: ` di nama konteks, kosong untuk konteks lain. Aturannya sama dengan PR A |
+| Context Name (as stored) | Teks yang dirujuk `ATRANSACTION.ZCONTEXTNAMETS` |
+| Transaction Row | `ACHANGE.ZTRANSACTIONID`, penghubung ke baris PR A |
+| Change Row | `ACHANGE.Z_PK` |
+| Tombstone Values (as stored) | `ZTOMBSTONE0` sampai `ZTOMBSTONE5` yang terisi, ditulis `posisi: nilai`. Nilai biner ditampilkan sebagai heksadesimal |
+| Source File | Path database di dalam image. Ditambahkan mengikuti catatan review PR A, supaya dua database dengan label Library yang sama tetap bisa dibedakan |
+
+Keputusan teknis:
+
+- Modul memeriksa keberadaan tabel `ACHANGE`, `ATRANSACTION`, `Z_PRIMARYKEY`, dan entitas `Asset`, bukan versi iOS. Database yang tidak memilikinya dilewati tanpa error.
+- Nomor entitas `Asset` dibaca dari `Z_PRIMARYKEY`, tidak ditulis tetap di kode, karena nomornya bisa berbeda antarversi.
+- Data foto diambil dengan pencarian per `Z_PK` yang setara dengan LEFT JOIN. Perubahan pada foto yang sudah dihapus tetap tampil, dengan kolom nama file, folder, dan UUID kosong.
+- Nama file, folder, dan UUID menunjukkan keadaan foto saat image diambil, bukan saat perubahan terjadi. Hal ini ditulis di `notes`.
+- Kolom yang tidak ada di versi database lain, misalnya `ZTOMBSTONE4` dan `ZTOMBSTONE5`, diisi kosong lewat `null_absent_columns`.
+- `ZCOLUMNS` dan `ZAUTHORTS` tidak ditampilkan karena format dan artinya belum terbukti.
+- Fungsi bantu ditulis sendiri di modul ini dan tidak mengimpor dari modul PR A, supaya kedua PR bisa diterima secara terpisah.
+
 ### 7.2 Hasil
+
+| Pemeriksaan | Main | Syndication | Total |
+|---|---|---|---|
+| Baris | 154 | 0 | **154** |
+| Insert | 13 | 0 | 13 |
+| Update | 141 | 0 | 141 |
+| Delete | 0 | 0 | 0 |
+| Foto/video berbeda | 13 | 0 | 13 |
+| Baris dengan Client in Context Name | 91 | 0 | 91 |
+
+Rentang waktu perubahan adalah 2022-01-15 00:14:22 sampai 2022-02-14 16:52:25 UTC. Setiap foto atau video memiliki 10 sampai 17 perubahan.
+
+Konteks pada 13 baris Insert:
+
+| Konteks | Jumlah | Jenis file |
+|---|---|---|
+| `-[PLImageWriter _processJob:]` | 11 | HEIC |
+| `-[PLImageWriter _processVideoJob:completion:]` | 1 | MOV |
+| `PhotoKit changes: com.apple.springboard` | 1 | PNG |
+
+Client pada baris Update:
+
+| Client | Baris |
+|---|---|
+| `com.apple.photoanalysisd` | 50 |
+| `com.apple.mediaanalysisd-service` | 39 |
+| `com.apple.mediaanalysisd` | 1 |
+| Tanpa client (konteks lain, misalnya `moment library` dan `CPL library`) | 51 |
+
+Sebagian besar Update berasal dari proses analisis di latar belakang. Baris riwayat menunjukkan bahwa database menyimpan perubahan, bukan bukti tindakan pengguna. Dataset ini tidak memiliki catatan penghapusan foto, sehingga kolom Tombstone kosong di semua baris.
 
 ### 7.3 Validasi
 
+| Cara | Hasil | Bukti |
+|---|---|---|
+| Hasil iLEAPP dibandingkan dengan query SQL terpisah (`alat/aset.sql`), 12 kolom | Main 154 = 154, Syndication 0 = 0, selisih 0 | [pencocokan_PR_B.txt](dokumentasi/log/pencocokan_PR_B.txt) |
+| Library dan Source File diperiksa terpisah, karena keduanya berasal dari path dan tidak bisa dibuat dengan SQL | Library `Main` dan satu nilai Source File pada 154 baris | [pencocokan_PR_B.txt](dokumentasi/log/pencocokan_PR_B.txt) |
+| Pemeriksaan manual 5 baris (Insert foto HEIC, Insert video MOV, dan 3 Update acak) terhadap salinan database | Kelimanya cocok | [pencocokan_PR_B.txt](dokumentasi/log/pencocokan_PR_B.txt) |
+| Waktu 13 Insert dibandingkan dengan `ZASSET.ZADDEDDATE` (query C7) | Selisih terbesar 0,24 detik | Bagian 10.2 RENCANA_KERJA |
+| `check_artifact_output.py` | Run pertama memberi 2 temuan: Directory bernilai sama di semua baris, serta File Name dan Original File Name selalu sama. Keduanya dijelaskan di `notes`, dan run kedua tidak memberi temuan | |
+| Dijalankan bersama semua modul iLEAPP (1.520 modul) | Tidak ada nama artefak yang bentrok, tetap 154 baris | |
+| Hash dataset sebelum dan sesudah | Sama (`a6d180af...b38c2`, dihitung ulang 13 Desember 2026 08.55 UTC) | [01_hash_dataset.txt](dokumentasi/01_hash_dataset.txt) |
+
+Query pembanding ditulis dari spesifikasi kolom, terpisah dari kode parser. Parser membaca tabel satu per satu lalu menggabungkannya di Python, sedangkan query memakai JOIN dan subquery di SQL, jadi kesalahan di salah satunya akan terlihat.
+
 ### 7.4 Pengujian
 
+| Tes | Hasil |
+|---|---|
+| 12 unit test dengan database buatan: Insert lengkap dengan data foto, label Insert/Update/Delete dan nilai tidak dikenal, hanya entitas Asset, Delete untuk foto yang sudah tidak ada, tombstone teks/angka/biner, satu foto dengan banyak perubahan, urutan dua library, waktu kosong, perubahan tanpa transaksi, database tanpa tabel riwayat atau tanpa entitas Asset, database tanpa `ZASSET` atau `ZADDITIONALASSETATTRIBUTES`, dan kolom tombstone yang hilang | Lulus |
+| Test case `casejess_ios15` dari dataset (data uji 3,9 MB, berisi dua `Photos.sqlite` beserta `-wal` dan `-shm`) | Lulus, 154 baris |
+| pylint `--disable=C,R` | 10.00/10 |
+| Pemeriksaan repo (bahasa klaim, deskripsi, path, source path, kolom Source File, path lokal, kategori) | Lulus |
+| Seluruh tes repo di Windows (3.103 tes) | 150 failures dan 272 errors, tidak ada yang berasal dari modul ini. Sebagian besar `PermissionError` karena file terkunci, serupa dengan hasil kode asli di laptop Tamam (151 failures, 262 errors) |
+
+Log lengkap: [tes_PR_B.txt](dokumentasi/log/tes_PR_B.txt) dan [photosAssetChanges_run.log](dokumentasi/log/photosAssetChanges_run.log).
+
 ### 7.5 Status PR
+
+Waktu dalam WIB, 13 Desember 2026.
+
+| Waktu | Kejadian |
+|---|---|
+| 15.46 | Commit `2840009` dibuat di branch `feat/photos-asset-changes`, berbasis `upstream/main` terbaru (`7f43f59`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
+| 15.51 | PR [#3112](https://github.com/abrignoni/iLEAPP/pull/3112) dibuka ke `abrignoni/iLEAPP` |
+| 15.54 | Satu kalimat deskripsi PR diperjelas: Library dan Source File diperiksa terpisah dari query SQL |
+
+Pemeriksaan otomatis yang sudah berjalan (Flag PR for Mac review, New Category Alert, Request Test Data) lulus. Pemeriksaan lainnya (Python Lint Check, Python Runtime Contract, Test Cases, Validate Sample Data, Windows Smoke Test, Windows Test Cases) berstatus *action required*, yaitu menunggu maintainer menyetujui run untuk kontributor baru.
+
+Status terakhir: menunggu persetujuan run dan review. Tanggapan selanjutnya dicatat di tabel ini.
+
+Screenshot yang perlu diambil untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_B.md](SS/DAFTAR_SS_PR_B.md).
 
 ## 8. PR C: pesan log versi (opsional)
 

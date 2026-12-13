@@ -1,0 +1,18 @@
+== Main
+iLEAPP: 154 | SQL: 154
+Hanya di iLEAPP: 0 | Hanya di SQL: 0
+== Syndication
+iLEAPP: 0 | SQL: 0
+Hanya di iLEAPP: 0 | Hanya di SQL: 0
+== Library dan Source File (diperiksa terpisah)
+Library: Main pada 154 baris
+Source File: 1 nilai, path Photos.sqlite library utama
+== Jenis perubahan
+Insert 13, Update 141
+Foto/video berbeda: 13
+== Cek manual 5 baris (dibaca read-only dari salinan db)
+Baris TSV 13 (Change Row 183, Insert foto HEIC): cocok
+Baris TSV 103 (Change Row 480, Insert video MOV): cocok
+Baris TSV 92 (Change Row 452, Update): cocok
+Baris TSV 75 (Change Row 379, Update): cocok
+Baris TSV 137 (Change Row 607, Update): cocok
