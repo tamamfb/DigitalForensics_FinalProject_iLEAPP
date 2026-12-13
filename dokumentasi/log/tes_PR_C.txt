@@ -1,0 +1,44 @@
+﻿PR C: pesan versi Photos.sqlite (branch fix/photos-version-message, dari upstream/main 52531fa9)
+Tanggal: 2026-12-14 WIB
+
+1. Hitungan pada upstream sebelum perubahan
+   8 file, 33 baris pesan "Unsupported version", 17 fungsi (sesuai RENCANA_KERJA 6.2)
+
+2. Run iLEAPP dengan pesan.ilprofile (16 plugin), image jess_ios15 (iOS 15.0.2)
+   | Pemeriksaan                    | Sebelum | Sesudah |
+   | Pesan "Unsupported version"    | 14      | 0       |
+   | Pesan baru "... not queried"   | 0       | 14      |
+   | Baris Ph095.1                  | 33      | 33      |
+   Log: pesan_sebelum.log, pesan_sesudah.log
+
+3. Tes unit admin/test/scripts/test_photos_version_messages.py
+   Ran 2 tests, OK. 17 fungsi; tiap fungsi diuji dengan versi yang ditolak pemeriksaan awal
+   dan versi yang lolos pemeriksaan awal tetapi tidak cocok dengan cabang query mana pun.
+   Diperiksa: pesan baru dicetak sekali, hasil kosong, get_file_path,
+   null_absent_columns dan get_sqlite_db_records tidak dipanggil.
+
+4. test_ph050_syndication_diagnostics.py
+   1 ok, 1 error PermissionError (WinError 32) saat menghapus folder sementara.
+   Error yang sama muncul di upstream/main tanpa perubahan PR C (masalah Windows, bukan dari PR ini).
+
+5. pylint --disable=C,R pada 8 modul dan file tes: 10.00/10
+   Parse Python 3.10: ok
+
+6. Pemeriksaan repo: check_claim_language, check_artifact_descriptions, check_artifact_paths,
+   check_source_path, check_source_file_column, check_report_local_paths, check_new_categories
+   semuanya exit 0.
+
+7. Yang tidak diubah: syarat versi, query, kolom, Ph050, dan modul Photos lain.
+   Catatan: 26 modul lain di upstream masih memakai pesan "Unsupported version"; di luar lingkup PR C.
+
+git diff --stat (belum di-commit):
+ scripts/artifacts/Ph017GenAIDetected.py                | 18 +++++++++---------
+ scripts/artifacts/Ph032AssetsIniCldSPLwContrib.py      |  4 ++--
+ .../artifacts/Ph033AssetsIniCldSPLfromOtherContrib.py  |  6 +++---
+ scripts/artifacts/Ph094Ios14REFforAssetAnalysis.py     | 12 ++++++------
+ scripts/artifacts/Ph096iOS16REFforAssetAnalysis.py     | 12 ++++++------
+ scripts/artifacts/Ph097iOS17REFforAssetAnalysis.py     | 12 ++++++------
+ scripts/artifacts/Ph098iOS18REFforAssetAnalysis.py     | 18 +++++++++---------
+ scripts/artifacts/Ph126iOS26REFforAssetAnalysis.py     | 18 +++++++++---------
+ 8 files changed, 50 insertions(+), 50 deletions(-)
+

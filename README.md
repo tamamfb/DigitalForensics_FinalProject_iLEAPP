@@ -10,7 +10,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 |---|---|---|
 | PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.44 WIB** (merge commit `e8ca28e`). Diuji maintainer di 10 image, 30 pemeriksaan CI lulus |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
-| PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
+| PR C: pesan log versi | Dapunta | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123): dikirim, menunggu pemeriksaan otomatis dan review |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
 
 Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RENCANA_KERJA.md](RENCANA_KERJA.md).
@@ -24,7 +24,7 @@ Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RE
 5. [Analisis masalah](#5-analisis-masalah)
 6. [PR A: Change History (Tamam)](#6-pr-a-change-history-tamam)
 7. [PR B: Asset Changes (Dapunta)](#7-pr-b-asset-changes-dapunta)
-8. [PR C: pesan log versi (opsional)](#8-pr-c-pesan-log-versi-opsional)
+8. [PR C: pesan log versi](#8-pr-c-pesan-log-versi)
 9. [Kenapa PR A dan PR B tidak bentrok](#9-kenapa-pr-a-dan-pr-b-tidak-bentrok)
 10. [Batasan](#10-batasan)
 11. [Kontribusi anggota](#11-kontribusi-anggota)
@@ -477,9 +477,89 @@ Status terakhir: menunggu persetujuan run dan review. Tanggapan selanjutnya dica
 
 Screenshot yang perlu diambil untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_B.md](SS/DAFTAR_SS_PR_B.md).
 
-## 8. PR C: pesan log versi (opsional)
+## 8. PR C: pesan log versi
 
-Belum dikerjakan. Spesifikasinya ada di bagian 6 [RENCANA_KERJA.md](RENCANA_KERJA.md).
+| | |
+|---|---|
+| Pull request | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123) |
+| Branch | `DapuntaRatya:fix/photos-version-message`, dibuat dari `upstream/main` (`52531fa`) |
+| Commit | `9f378b4` |
+| File diubah | 8 modul `scripts/artifacts/Ph*.py` (50 baris diganti) |
+| File baru | `admin/test/scripts/test_photos_version_messages.py` (95 baris) |
+| Deskripsi PR | [PR_C_DESKRIPSI.md](PR_C_DESKRIPSI.md) |
+
+### 8.1 Latar belakang dan desain
+
+Pesan "Unsupported version ... iOS 15.0.2" (bagian 5.1) terbaca seperti kegagalan parser. Sebenarnya modul tersebut memang dibuat untuk versi iOS lain dan sengaja tidak membaca database. PR C mengganti teks pesannya supaya menyebut nama artefak, versi iOS yang dibaca modul, versi iOS pada image, dan bahwa database tidak di-query oleh artefak itu.
+
+Aturan perubahan:
+
+- Hanya teks pesan dan `last_update_date` artefak terkait yang diubah. Syarat versi, query, dan kolom tetap.
+- Setiap fungsi menulis pesan di dua tempat, yaitu pemeriksaan di awal dan baris cadangan di akhir. Keduanya diubah.
+- Jangkauan versi diambil dari cabang query yang ada di fungsi, bukan hanya dari pemeriksaan awal. Contohnya Ph017: pemeriksaan awal meloloskan iOS 15, tetapi query hanya ada untuk iOS 18 sampai 27, sehingga iOS 15 sampai ke baris cadangan.
+- Ph050 tidak diubah karena teks pesannya dikunci oleh `test_ph050_syndication_diagnostics.py`.
+
+| File | Baris pesan | Fungsi | Jangkauan yang ditulis |
+|---|---|---|---|
+| `Ph017GenAIDetected.py` | 6 | 3 | iOS 18 to 27 |
+| `Ph032AssetsIniCldSPLwContrib.py` | 1 | 1 | iOS 16 to 27 |
+| `Ph033AssetsIniCldSPLfromOtherContrib.py` | 2 | 1 | iOS 16 to 27 |
+| `Ph094Ios14REFforAssetAnalysis.py` | 4 | 2 | iOS 14 only |
+| `Ph096iOS16REFforAssetAnalysis.py` | 4 | 2 | iOS 16 only |
+| `Ph097iOS17REFforAssetAnalysis.py` | 4 | 2 | iOS 17 only |
+| `Ph098iOS18REFforAssetAnalysis.py` | 6 | 3 | iOS 18 only |
+| `Ph126iOS26REFforAssetAnalysis.py` | 6 | 3 | iOS 26 to 27 |
+| **Total** | **33** | **17** | |
+
+### 8.2 Hasil
+
+iLEAPP dijalankan dua kali pada image yang sama dengan profil `pesan.ilprofile` (16 artefak: 14 artefak yang diubah dan berlaku untuk image ini, ditambah Ph095.1 dan Ph095.2 sebagai pembanding).
+
+| Pemeriksaan | Sebelum | Sesudah |
+|---|---|---|
+| Pesan "Unsupported version" | 14 | 0 |
+| Pesan baru | 0 | 14 |
+| Baris Ph095.1 | 33 | 33 |
+
+Log: [pesan_sebelum.log](dokumentasi/log/pesan_sebelum.log) dan [pesan_sesudah.log](dokumentasi/log/pesan_sesudah.log).
+
+Contoh pesan untuk Ph096.1:
+
+```text
+Sebelum: Unsupported version for PhotoData-Photos.sqlite for iOS 15.0.2
+Sesudah: Ph096.1 reads iOS 16 only. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+```
+
+`check_artifact_output.py` memberi 783 temuan baik sebelum maupun sesudah perubahan, semuanya pada Ph095.1 yang tidak diubah PR ini.
+
+### 8.3 Pengujian
+
+| Tes | Hasil |
+|---|---|
+| `test_photos_version_messages.py`: ke-17 fungsi diuji dengan versi yang ditolak pemeriksaan awal dan versi yang sampai ke baris cadangan. Diperiksa bahwa pesan baru dicetak sekali, hasilnya kosong, dan database tidak dibaca | Lulus (2 tes) |
+| pylint `--disable=C,R` pada 8 modul dan file tes | 10.00/10 |
+| Parse dengan Python 3.10 | Lulus |
+| Pemeriksaan repo (bahasa klaim, deskripsi, path, source path, kolom Source File, path lokal, kategori) | Lulus |
+| `test_ph050_syndication_diagnostics.py` | 1 lulus, 1 error `PermissionError` di Windows saat menghapus folder sementara. Error yang sama muncul di `upstream/main` tanpa perubahan PR C |
+
+Log lengkap: [tes_PR_C.txt](dokumentasi/log/tes_PR_C.txt).
+
+Masih ada 26 modul lain di iLEAPP yang memakai pesan "Unsupported version". Modul tersebut di luar lingkup PR C dan dibiarkan untuk perubahan terpisah.
+
+### 8.4 Status PR
+
+Waktu dalam WIB, 14 Desember 2026.
+
+| Waktu | Kejadian |
+|---|---|
+| 01.57 | Commit `9f378b4` dibuat di branch `fix/photos-version-message`, berbasis `upstream/main` terbaru (`52531fa`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
+| 01.58 | PR [#3123](https://github.com/abrignoni/iLEAPP/pull/3123) dibuka ke `abrignoni/iLEAPP` |
+
+Saat PR dibuka, pemeriksaan otomatis langsung berjalan dan GitHub menyatakan PR bisa di-merge tanpa konflik.
+
+Status terakhir: menunggu hasil pemeriksaan otomatis dan review. Tanggapan selanjutnya dicatat di tabel ini.
+
+Screenshot yang perlu diambil untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
 
 ## 9. Kenapa PR A dan PR B tidak bentrok
 
@@ -528,6 +608,7 @@ Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digab
 | [Repository iLEAPP](https://github.com/abrignoni/iLEAPP) | Kode sumber dan panduan kontribusi |
 | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111) | PR A |
 | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112) | PR B |
+| [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123) | PR C |
 | [NSPersistentHistoryChangeType](https://developer.apple.com/documentation/coredata/nspersistenthistorychangetype) | Arti nilai Insert, Update, Delete |
 | [Dataset Digital Corpora](https://digitalcorpora.s3.amazonaws.com/corpora/scenarios/magnet/2022%20CTF%20-%20iOS%20Full%20File%20System.zip) | Sumber image |
 | [Repo Tugas 2](https://github.com/tamamfb/DigitalForensics_Assignment2_iLEAPP) | Log iLEAPP awal dan temuan N-02 |

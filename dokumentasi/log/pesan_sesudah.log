@@ -1,0 +1,112 @@
+﻿Processing started. Please wait. This may take a few minutes...
+
+--------------------------------------------------------------------------------------
+iLEAPP v2026.5.1-dev: iOS Logs, Events, And Plists Parser
+Objective: Triage iOS Full File System and iTunes Backup Extractions.
+By: Alexis Brignoni | @AlexisBrignoni | abrignoni.com
+By: Yogesh Khatri   | @SwiftForensics | swiftforensics.com
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+Run
+  Modules loaded: 1,586
+  Profile: C:\Users\ASUS ZENBOOK\Documents\DapuntaXD\All About ITS\Semester 7\Forensik Digital\Tugas\DigitalForensics_FinalProject_iLEAPP\pesan.ilprofile
+  Artifacts to parse: 16
+  Input: C:\Users\ASUS ZENBOOK\Documents\DapuntaXD\All About ITS\Semester 7\Forensik Digital\Tugas\DigitalForensics_FinalProject_iLEAPP\2022 CTF - iOS Full File System\Jess_CTF_iPhone8\fb028ddefa8af7df5b12d3e729f075d150637a31_files_full.zip
+
+--------------------------------------------------------------------------------------
+
+[-] last_build [lastBuild] artifact started at 18:18:14 UTC
+iOS version: 15.0.2
+Product: iPhone OS
+Found 9 records for iOS Information
+last_build [lastBuild] artifact completed in 0.4s
+
+
+[-] ios_version_diagnostic_reports: the iOS version was already read (15.0.2), so the diagnostic reports were not read for it
+
+[1/16] Ph017_1GenAIDetectedPhDaPsql [Ph017GenAIDetected] artifact started at 18:18:15 UTC
+Ph017.1 reads iOS 18 to 27. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph017.1-Gen_AI_Detected-PhDaPsql
+Ph017_1GenAIDetectedPhDaPsql [Ph017GenAIDetected] artifact completed in 0.1s
+
+[2/16] Ph017_2GenAIDetectedSyndPL [Ph017GenAIDetected] artifact started at 18:18:15 UTC
+Ph017.2 reads iOS 18 to 27. This extraction is iOS 15.0.2, so Syndication.photoslibrary was not queried by this artifact.
+No data found for Ph017.2-Gen_AI_Detected-SyndPL
+Ph017_2GenAIDetectedSyndPL [Ph017GenAIDetected] artifact completed in 0.1s
+
+[3/16] Ph032iCloudSPLAssetswithContributorPhDaPsql [Ph032AssetsIniCldSPLwContrib] artifact started at 18:18:15 UTC
+Ph032 reads iOS 16 to 27. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph032-iCloud SPL Assets with Contributor-PhDaPsql
+Ph032iCloudSPLAssetswithContributorPhDaPsql [Ph032AssetsIniCldSPLwContrib] artifact completed in 0.0s
+
+[4/16] Ph033iCldSPLAssetsfromothercontribPhDaPsql [Ph033AssetsIniCldSPLfromOtherContrib] artifact started at 18:18:15 UTC
+Ph033 reads iOS 16 to 27. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph033-Shared Photo Library Asset Records-PhDaPsql
+Ph033iCldSPLAssetsfromothercontribPhDaPsql [Ph033AssetsIniCldSPLfromOtherContrib] artifact completed in 0.0s
+
+[5/16] Ph094_1iOS14RefforAssetAnalysisPhDaPsql [Ph094Ios14REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph094.1 reads iOS 14 only. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph094.1-iOS14_Ref_for_Asset_Analysis-PhDaPsql
+Ph094_1iOS14RefforAssetAnalysisPhDaPsql [Ph094Ios14REFforAssetAnalysis] artifact completed in 0.0s
+
+[6/16] Ph094_2iOS14RefforAssetAnalysisSyndPL [Ph094Ios14REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph094.2 reads iOS 14 only. This extraction is iOS 15.0.2, so Syndication.photoslibrary was not queried by this artifact.
+No data found for Ph094.2-iOS14_Ref_for_Asset_Analysis-SyndPL
+Ph094_2iOS14RefforAssetAnalysisSyndPL [Ph094Ios14REFforAssetAnalysis] artifact completed in 0.0s
+
+[7/16] Ph095_1iOS15RefforAssetAnalysisPhDaPsql [Ph095iOS15REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Found 33 records for Ph095.1-iOS15_Ref_for_Asset_Analysis-PhDaPsql
+Ph095_1iOS15RefforAssetAnalysisPhDaPsql [Ph095iOS15REFforAssetAnalysis] artifact completed in 0.1s
+
+[8/16] Ph095_2iOS15RefforAssetAnalysisSyndPL [Ph095iOS15REFforAssetAnalysis] artifact started at 18:18:15 UTC
+No data found for Ph095.2-iOS15_Ref_for_Asset_Analysis-SyndPL
+Ph095_2iOS15RefforAssetAnalysisSyndPL [Ph095iOS15REFforAssetAnalysis] artifact completed in 0.0s
+
+[9/16] Ph096_1iOS16RefforAssetAnalysisPhDaPsql [Ph096iOS16REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph096.1 reads iOS 16 only. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph096.1-iOS16_Ref_for_Asset_Analysis-PhDaPsql
+Ph096_1iOS16RefforAssetAnalysisPhDaPsql [Ph096iOS16REFforAssetAnalysis] artifact completed in 0.0s
+
+[10/16] Ph096_2iOS16RefforAssetAnalysisSyndPL [Ph096iOS16REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph096.2 reads iOS 16 only. This extraction is iOS 15.0.2, so Syndication.photoslibrary was not queried by this artifact.
+No data found for Ph096.2-iOS16_Ref_for_Asset_Analysis-SyndPL
+Ph096_2iOS16RefforAssetAnalysisSyndPL [Ph096iOS16REFforAssetAnalysis] artifact completed in 0.0s
+
+[11/16] Ph097_1iOS17RefforAssetAnalysisPhDaPsql [Ph097iOS17REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph097.1 reads iOS 17 only. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph097.1-iOS17_Ref_for_Asset_Analysis-PhDaPsql
+Ph097_1iOS17RefforAssetAnalysisPhDaPsql [Ph097iOS17REFforAssetAnalysis] artifact completed in 0.0s
+
+[12/16] Ph097_2iOS17RefforAssetAnalysisSyndPL [Ph097iOS17REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph097.2 reads iOS 17 only. This extraction is iOS 15.0.2, so Syndication.photoslibrary was not queried by this artifact.
+No data found for Ph097.2-iOS17_Ref_for_Asset_Analysis-SyndPL
+Ph097_2iOS17RefforAssetAnalysisSyndPL [Ph097iOS17REFforAssetAnalysis] artifact completed in 0.0s
+
+[13/16] Ph098_1iOS18RefforAssetAnalysisPhDaPsql [Ph098iOS18REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph098.1 reads iOS 18 only. This extraction is iOS 15.0.2, so PhotoData-Photos.sqlite was not queried by this artifact.
+No data found for Ph098.1-iOS18_Ref_for_Asset_Analysis-PhDaPsql
+Ph098_1iOS18RefforAssetAnalysisPhDaPsql [Ph098iOS18REFforAssetAnalysis] artifact completed in 0.0s
+
+[14/16] Ph098_2iOS18RefforAssetAnalysisSyndPL [Ph098iOS18REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph098.2 reads iOS 18 only. This extraction is iOS 15.0.2, so Syndication.photoslibrary was not queried by this artifact.
+No data found for Ph098.2-iOS18_Ref_for_Asset_Analysis-SyndPL
+Ph098_2iOS18RefforAssetAnalysisSyndPL [Ph098iOS18REFforAssetAnalysis] artifact completed in 0.0s
+
+[15/16] Ph126_1iOS26RefforAssetAnalysisPhDaPsql [Ph126iOS26REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph126.1 reads iOS 26 to 27. This extraction is iOS 15.0.2, so PhotoData/Photos.sqlite was not queried by this artifact.
+No data found for Ph126.1-iOS26_Ref_for_Asset_Analysis-PhDaPsql
+Ph126_1iOS26RefforAssetAnalysisPhDaPsql [Ph126iOS26REFforAssetAnalysis] artifact completed in 0.0s
+
+[16/16] Ph126_2iOS26RefforAssetAnalysisSyndPL [Ph126iOS26REFforAssetAnalysis] artifact started at 18:18:15 UTC
+Ph126.2 reads iOS 26 to 27. This extraction is iOS 15.0.2, so Syndication.photoslibrary/database/Photos.sqlite was not queried by this artifact.
+No data found for Ph126.2-iOS26_Ref_for_Asset_Analysis-SyndPL
+Ph126_2iOS26RefforAssetAnalysisSyndPL [Ph126iOS26REFforAssetAnalysis] artifact completed in 0.0s
+
+Processes completed.
+Processing time (CPU) = 00:00:01
+Run time (wall clock) = 00:00:01
+
+Report generation started.
+Report generation Completed.
+
+Report location: C:\Users\ASUS ZENBOOK\Documents\DapuntaXD\All About ITS\Semester 7\Forensik Digital\Tugas\DigitalForensics_FinalProject_iLEAPP\output\pesan_sesudah
