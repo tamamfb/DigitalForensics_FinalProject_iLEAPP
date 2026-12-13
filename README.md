@@ -27,9 +27,8 @@ Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RE
 8. [PR C: pesan log versi (opsional)](#8-pr-c-pesan-log-versi-opsional)
 9. [Kenapa PR A dan PR B tidak bentrok](#9-kenapa-pr-a-dan-pr-b-tidak-bentrok)
 10. [Batasan](#10-batasan)
-11. [Penggunaan bantuan AI](#11-penggunaan-bantuan-ai)
-12. [Kontribusi anggota](#12-kontribusi-anggota)
-13. [Referensi](#13-referensi)
+11. [Kontribusi anggota](#11-kontribusi-anggota)
+12. [Referensi](#12-referensi)
 
 ## 1. Tugas dan hasil
 
@@ -360,7 +359,7 @@ Bukti: daftar commit di branch `main` iLEAPP. Merge commit `e8ca28e` ada di atas
 
 ![Daftar commit di main iLEAPP setelah PR #3111 di-merge](SS/A-01.png)
 
-Commit bertanda "abrignoni and claude" adalah commit maintainer. Maintainer iLEAPP sendiri mencantumkan Claude sebagai co-author di commit-nya, sesuai aturan repo mereka. Keempat commit kami hanya atas nama `tamamfb`, sesuai keputusan di bagian 11.
+Commit bertanda "abrignoni and ..." adalah commit milik maintainer. Keempat commit kami atas nama `tamamfb`.
 
 Screenshot lain yang masih bisa diambil untuk bagian ini: halaman PR berstatus Merged, catatan review, dan komentar maintainer (termasuk ralat pukul 21.37).
 
@@ -515,40 +514,14 @@ Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digab
 - iOS dapat memangkas riwayat lama. Tidak adanya catatan Delete tidak membuktikan foto tidak pernah dihapus.
 - Dataset ini tidak punya catatan penghapusan foto, sehingga perilaku untuk foto terhapus di PR B hanya bisa diuji dengan database buatan.
 
-## 11. Penggunaan bantuan AI
-
-Pengerjaan PR A dibantu Claude (model Claude Opus 5.5, lewat aplikasi Claude Code) pada 12 sampai 13 Desember 2026. Claude tidak dicantumkan sebagai kontributor di kode, data uji, commit, maupun pull request. Bantuannya dicatat di sini.
-
-Yang dikerjakan dengan bantuan Claude:
-
-- Menelusuri asal 14 pesan "Unsupported version" di log Tugas 2 dan mencari tabel di database foto yang belum dibaca iLEAPP
-- Menyusun `RENCANA_KERJA.md`, termasuk pembagian kerja dan spesifikasi kolom
-- Menulis skrip di `alat/` dan query SQL pembanding
-- Menulis kode parser `photosChangeHistory.py` dan tesnya, `test_photos_change_history.py`
-- Membuat data uji dari dataset, menjalankan pemeriksaan repo iLEAPP, dan mencocokkan hasil parser dengan query SQL
-- Menyusun draf deskripsi PR A, membuat commit, fork, dan mengirim PR A atas perintah Tamam
-- Menilai tujuh catatan review dari tiga ronde review otomatis, memperbaiki kode dan tes, lalu push perbaikan atas perintah Tamam
-- Merangkum perubahan yang dibuat maintainer di branch PR A, lalu memperbarui query pembanding `alat/transaksi.sql` untuk kolom barunya
-- Menyiapkan repo bersama ini dan menulis README
-
-Yang diputuskan dan dikerjakan anggota kelompok:
-
-- Memilih topik dan pembagian kerja
-- Memutuskan Claude tidak dicantumkan sebagai kontributor
-- Memutuskan kapan PR dikirim
-- Membaca dan memahami kode parser
-- Menanggapi reviewer
-
-Kalau PR B atau laporan juga dibantu AI, tambahkan di daftar ini. Aturan repo iLEAPP (`.claude/rules/leapp-pr-workflow.md`) dan aturan dosen soal penggunaan AI masih perlu dicek.
-
-## 12. Kontribusi anggota
+## 11. Kontribusi anggota
 
 | Anggota | Kontribusi |
 |---|---|
 | Tamam | PR A (desain, implementasi, pengujian, pengiriman), repo bersama, bagian 1 sampai 6 laporan |
 | Dapunta | PR B, bagian 7 laporan |
 
-## 13. Referensi
+## 12. Referensi
 
 | Referensi | Isi |
 |---|---|

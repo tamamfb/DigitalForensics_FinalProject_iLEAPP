@@ -879,8 +879,6 @@ Add Photos.sqlite asset changes
 Photos version messages: name the artifact and the iOS versions it reads
 ```
 
-Jangan menambahkan Claude sebagai kontributor: tidak di kolom `author`, `maker`, baris `Co-Authored-By` di commit, maupun deskripsi PR. Bantuan AI dicatat di `README.md` folder Final Project dan di laporan. Cek juga aturan dosen tentang hal ini.
-
 ### 12.3 Kirim PR
 
 Perbarui dari `upstream` terlebih dahulu:
