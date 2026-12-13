@@ -8,7 +8,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 
 | Bagian | Pemilik | Status |
 |---|---|---|
-| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah dua kali mendapat review otomatis (masing-masing 2 catatan), semua sudah diperbaiki, menunggu review berikutnya |
+| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah diuji maintainer di 10 image dan semua CI lulus. Tiga ronde review otomatis (7 catatan) semua sudah ditindaklanjuti. Menunggu keputusan maintainer |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
 | PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
@@ -186,25 +186,27 @@ File `-wal` harus ikut dibaca. Tanpa file itu, database Main hanya menampilkan 1
 |---|---|
 | Pull request | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111) |
 | Branch | `tamamfb:feat/photos-change-history` |
-| Commit | `45474d7` (kiriman pertama), `2e7a2a5` (perbaikan review pertama), `f914fb0` (perbaikan review kedua) |
-| File baru | `scripts/artifacts/photosChangeHistory.py` (149 baris), `admin/test/scripts/test_photos_change_history.py` (181 baris), data uji, dan snapshot hasil |
+| Commit kami | `45474d7` (kiriman pertama), `2e7a2a5` (perbaikan review 1), `f914fb0` (perbaikan review 2), `125242b` (perbaikan review 3) |
+| Commit maintainer | `9734ebc` (kolom entitas dipecah per jenis perubahan, Source File dihapus), `f8bdca2` (`notes` dirapikan, 9 image ditambahkan ke `sample_data`) |
+| File baru | `scripts/artifacts/photosChangeHistory.py` (188 baris), `admin/test/scripts/test_photos_change_history.py` (238 baris), data uji, dan snapshot hasil |
 
 ### 6.1 Desain
 
-Satu baris per transaksi riwayat, dari kedua database:
+Satu baris per transaksi riwayat, dari kedua database. Tabel ini menggambarkan kolom setelah commit `125242b`, termasuk perubahan dari maintainer (lihat 6.5):
 
 | Kolom | Sumber |
 |---|---|
-| Timestamp | `ATRANSACTION.ZTIMESTAMP`, waktu Core Data diubah ke UTC |
+| Timestamp | `ATRANSACTION.ZTIMESTAMP`, waktu Core Data diubah ke UTC, dibulatkan ke detik |
 | Library | `Syndication` kalau path database di dalam image diakhiri `Syndication.photoslibrary/database/Photos.sqlite`, selain itu `Main` |
 | Transaction Row | `ATRANSACTION.Z_PK` |
-| Client in Context Name | Nama setelah `PhotoKit changes: ` di nama konteks, kosong untuk konteks lain |
+| Client in Context Name | Nama setelah `PhotoKit changes: ` di nama konteks, kosong untuk konteks lain atau nama konteks yang tidak tersimpan sebagai teks |
+| Inserted, Deleted, Updated Entities | Nama jenis objek yang dimasukkan, dihapus, dan diubah (dari `Z_PRIMARYKEY`), masing-masing dengan jumlah barisnya, misalnya `Asset (1), InternalResource (3)` |
+| Inserts, Deletes, Updates | Jumlah baris `ACHANGE` per `ZCHANGETYPE` 0, 2, 1 (`NSPersistentHistoryChangeType`). Kosong kalau tabel atau kolom yang dibutuhkan tidak ada |
 | Context Name (as stored) | Teks yang dirujuk `ZCONTEXTNAMETS` |
 | Bundle ID | Teks yang dirujuk `ZBUNDLEIDTS` |
 | Process (as stored) | Teks yang dirujuk `ZPROCESSIDTS` |
-| Inserts, Updates, Deletes | Jumlah baris `ACHANGE` per `ZCHANGETYPE` 0, 1, 2 (`NSPersistentHistoryChangeType`). Kosong kalau tabel atau kolom yang dibutuhkan tidak ada |
-| Entities | Nama jenis objek yang berubah, dari `Z_PRIMARYKEY` |
-| Source File | Path database di dalam image (ditambahkan setelah review) |
+
+Pada kiriman kami, jenis objek digabung dalam satu kolom Entities, dan ada kolom Source File yang ditambahkan setelah review pertama. Maintainer memecah Entities, karena record yang dihapus di samping Asset yang diubah bisa terbaca seolah-olah foto yang dihapus. Source File dia hapus, karena di image yang dia pindai kolom itu hanya mengulang Library.
 
 Keputusan teknis:
 
@@ -213,7 +215,8 @@ Keputusan teknis:
 - Label `Library` ditentukan dari path di dalam image. Path lengkap di laptop pemeriksa tidak dipakai, karena nama folder di laptop bisa saja memuat kata "Syndication". Yang dicocokkan adalah akhiran path secara utuh, jadi folder induk yang namanya kebetulan memuat kata itu tidak mengubah label.
 - Teks konteks, Bundle ID, Process, dan nama entitas dicari lewat tabel rujukan. Baris rujukan yang tidak punya kunci dilewati, supaya rujukan yang kosong tetap kosong dan tidak mendapat teks yang salah.
 - `ZAUTHORTS` dan `ZCOLUMNS` tidak ditampilkan karena artinya belum terbukti.
-- Angka 0 berarti tabel perubahan terbaca dan memang tidak ada perubahan. Kalau tabelnya tidak bisa dibaca, kolom hitungan dikosongkan supaya tidak terbaca sebagai "tidak ada perubahan".
+- Angka 0 berarti tabel perubahan terbaca dan memang tidak ada perubahan. Kalau tabelnya tidak bisa dibaca, atau transaksi tidak punya kunci `Z_PK`, kolom hitungan dikosongkan supaya tidak terbaca sebagai "tidak ada perubahan".
+- Nilai yang tipenya tidak lazim (`ZCHANGETYPE` bertipe REAL, nama konteks berupa BLOB) dibaca tanpa membuat artefak berhenti.
 
 ### 6.2 Hasil
 
@@ -224,6 +227,12 @@ Keputusan teknis:
 | Jumlah Updates | 470 | 55 | 525 |
 | Jumlah Deletes | 0 | 1 | 1 |
 | Baris dengan Client in Context Name | 39 | 0 | 39 |
+| Baris dengan Inserted Entities | 33 | 19 | 52 |
+| Baris dengan Deleted Entities | 0 | 1 | 1 |
+| `Asset` yang dimasukkan | 13 | 0 | 13 |
+| `Asset` yang diubah | 141 | 0 | 141 |
+
+Angka `Asset` yang dimasukkan dan diubah sama dengan hasil PR B (13 Insert, 141 Update), padahal keduanya dihitung dengan kode terpisah. Satu-satunya penghapusan di dataset ini adalah satu `GlobalKeyValue` di Syndication, bukan foto.
 
 Isi kolom Client in Context Name di database Main:
 
@@ -240,9 +249,10 @@ Semua transaksi dicatat proses `assetsd` dengan Bundle ID `com.apple.assetsd`. N
 
 | Cara | Hasil | Bukti |
 |---|---|---|
-| Hasil iLEAPP dibandingkan dengan query SQL terpisah (`alat/transaksi.sql`), semua kolom | Main 155 = 155, Syndication 47 = 47, selisih 0 | [pencocokan_PR_A.txt](dokumentasi/log/pencocokan_PR_A.txt) |
+| Hasil iLEAPP dibandingkan dengan query SQL terpisah (`alat/transaksi.sql`, diperbarui untuk kolom baru), 12 kolom per Library | Main 155 = 155, Syndication 47 = 47, selisih 0 (run `photosChangeHistory_06`, commit `125242b`) | [pencocokan_PR_A.txt](dokumentasi/log/pencocokan_PR_A.txt) |
 | Total Inserts + Updates + Deletes dibandingkan dengan isi `ACHANGE` | 638 dan 124, sama | Bagian 5.2 |
-| `check_artifact_output.py` | Tidak ada temuan, termasuk untuk kolom Source File | |
+| `check_artifact_output.py` | Tidak ada temuan | |
+| Uji maintainer di 10 image (iOS 14.3 sampai 26.5.2) | Semua baris cocok dengan query SQL terpisah, menurut komentar maintainer di PR | [komentar PR](https://github.com/abrignoni/iLEAPP/pull/3111) |
 | Dijalankan bersama semua modul iLEAPP | Tidak ada nama artefak yang bentrok | |
 | Hash dataset sebelum dan sesudah | Sama | [01_hash_dataset.txt](dokumentasi/01_hash_dataset.txt) |
 
@@ -252,7 +262,7 @@ Query SQL pembanding ditulis terpisah dari kode parser. Parser menghitung lewat 
 
 | Tes | Hasil |
 |---|---|
-| 13 unit test dengan database buatan: hitungan, teks kosong, waktu kosong, konteks PhotoKit, jenis objek tidak dikenal, urutan dua library, database tanpa tabel, kolom yang hilang, hitungan kosong tanpa `ACHANGE` atau tanpa kolom `ZCHANGETYPE`, dua database Main yang dibedakan Source File, folder induk bernama mirip Syndication, dan tabel teks tanpa kolom `Z_PK` | Lulus |
+| 17 unit test dengan database buatan: hitungan, teks kosong, waktu kosong, konteks PhotoKit, jenis objek tidak dikenal, urutan dua library, database tanpa tabel, kolom yang hilang, hitungan kosong tanpa `ACHANGE` atau tanpa kolom `ZCHANGETYPE`, folder induk bernama mirip Syndication, tabel teks tanpa kolom `Z_PK` (2 tes), record terhapus di samping Asset yang diubah (dari maintainer), transaksi tanpa `Z_PK`, `ZCHANGETYPE` bertipe REAL, dan nama konteks berupa BLOB | Lulus |
 | Test case `casejess_ios15` dari dataset (data uji 3,9 MB) | Lulus, 202 baris |
 | pylint `--disable=C,R` | 10.00/10 |
 | Pemeriksaan CI repo (bahasa klaim, deskripsi, path, source path, path lokal, kategori, keamanan HTML, waktu file) | Lulus |
@@ -271,6 +281,10 @@ Waktu dalam WIB, 13 Desember 2026.
 | 14.18 | Commit perbaikan `2e7a2a5` di-push ke branch yang sama, sehingga PR #3111 otomatis memuat perbaikannya |
 | 19.48 | Review otomatis kedua dijalankan pada commit `2e7a2a5` dan memberi 2 catatan baru |
 | 20.00 | Commit perbaikan `f914fb0` di-push ke branch yang sama |
+| 20.13 dan 20.23 | Maintainer (Alexis Brignoni) push dua commit langsung ke branch kami: `9734ebc` dan `f8bdca2` |
+| 20.47 | Maintainer menulis di PR bahwa parser sudah ia uji di 10 image (iOS 14.3 sampai 26.5.2) dan semua barisnya cocok. Ia juga menjawab keempat catatan review sebelumnya. Semua 30 pemeriksaan CI lulus |
+| 20.56 | Review otomatis ketiga dijalankan pada commit maintainer `f8bdca2` dan memberi 3 catatan |
+| 21.01 | Commit perbaikan `125242b` di-push ke branch yang sama |
 
 Catatan review pertama dan tindak lanjutnya:
 
@@ -292,9 +306,29 @@ Catatan review kedua dan tindak lanjutnya:
 
 Kedua tes baru gagal pada commit `2e7a2a5` dan lulus setelah perbaikan. Di dataset Jess kedua kasus ini tidak muncul, karena path-nya normal dan kolom `Z_PK` ada. Hasil run ulang (`output/photosChangeHistory_05`) tetap 202 baris, cocok dengan query SQL (Main 155, Syndication 47, selisih 0), dan isi TSV sama dengan run sebelumnya. Snapshot data uji tidak perlu direkam ulang karena isinya tidak berubah. Hash dataset setelah run tetap sama.
 
-Status terakhir: menunggu pemeriksaan otomatis untuk commit ketiga dan review berikutnya. Tanggapan selanjutnya dicatat di tabel ini.
+Tanggapan maintainer:
 
-Screenshot yang perlu diambil untuk bagian ini: halaman PR, keempat catatan review, dan daftar commit setelah perbaikan.
+| Hal | Isi |
+|---|---|
+| Pengujian | Parser diuji di 10 image, dari iOS 14.3 sampai 26.5.2, dan semua barisnya cocok. `sample_data` sekarang berisi 10 image, dari sebelumnya hanya `jess_ios15` |
+| Kolom Entities | Dipecah menjadi Inserted, Deleted, dan Updated Entities dengan jumlah per jenis objek, karena satu kolom gabungan bisa membuat record yang dihapus terbaca sebagai foto yang dihapus |
+| Kolom Source File | Dihapus. Di 47 image iOS yang ia pindai, tidak ada library dengan dua `Photos.sqlite` di path berbeda, jadi kolom itu hanya mengulang Library. Daftar database sumber tetap ada di laporan. Jadi catatan review no. 2 akhirnya diselesaikan dengan cara lain dari usulan reviewer |
+| Catatan review 1, 3, 4 | Dijawab "Fixed". Untuk catatan no. 4, maintainer menambah baris log yang menghitung baris rujukan tanpa kunci |
+| `notes` | Ditulis ulang dengan angka dari beberapa image, misalnya jumlah transaksi tanpa client di `dexter_ios18` |
+
+Catatan review ketiga (pada commit maintainer `f8bdca2`) dan tindak lanjutnya:
+
+| No | Catatan reviewer (diringkas) | Penilaian kami | Perbaikan |
+|---|---|---|---|
+| 5 | Kalau `ATRANSACTION` tidak punya `Z_PK`, semua transaksi mendapat nol perubahan, atau semuanya mendapat kelompok perubahan yang `ZTRANSACTIONID`-nya NULL | Benar. Tes kami menunjukkan setiap transaksi ikut menghitung 1 insert yang bukan miliknya | Hitungan dan kolom entitas dikosongkan kalau kunci transaksi tidak ada. Ditambah 1 tes |
+| 6 | `ZCHANGETYPE` bertipe REAL (`1.0`) lolos pengecekan `in (0, 1, 2)`, tetapi gagal saat dipakai sebagai indeks tuple, sehingga artefak berhenti | Benar. Tes awal kami sempat lolos di kode lama karena kolom `INTEGER` di SQLite mengubah `1.0` menjadi `1`, jadi tesnya dibuat ulang dengan kolom REAL | Dipakai `int(change_type)`. Ditambah 1 tes |
+| 7 | Nama konteks yang tersimpan sebagai BLOB membuat regex berhenti dengan `TypeError`, sehingga tidak ada transaksi yang tampil | Benar | Client hanya dibaca dari teks. Nilai BLOB tetap ditampilkan apa adanya di Context Name. Ditambah 1 tes |
+
+Ketiga tes baru gagal pada `f8bdca2` (2 error, 1 hasil salah) dan lulus setelah perbaikan. `notes` juga ditambah satu kalimat untuk kedua kasus kosong itu. Di dataset Jess ketiga kasus ini tidak muncul. Hasil run ulang (`output/photosChangeHistory_06`) tetap 202 baris dan cocok dengan query SQL. Hash dataset setelah run tetap sama.
+
+Status terakhir: menunggu pemeriksaan otomatis untuk commit `125242b` dan keputusan maintainer. Tanggapan selanjutnya dicatat di tabel ini.
+
+Screenshot yang perlu diambil untuk bagian ini: halaman PR, ketujuh catatan review, komentar maintainer, dan daftar commit (termasuk commit maintainer).
 
 ## 7. PR B: Asset Changes (Dapunta)
 
@@ -459,7 +493,8 @@ Yang dikerjakan dengan bantuan Claude:
 - Menulis kode parser `photosChangeHistory.py` dan tesnya, `test_photos_change_history.py`
 - Membuat data uji dari dataset, menjalankan pemeriksaan repo iLEAPP, dan mencocokkan hasil parser dengan query SQL
 - Menyusun draf deskripsi PR A, membuat commit, fork, dan mengirim PR A atas perintah Tamam
-- Menilai empat catatan review dari dua ronde review otomatis, memperbaiki kode dan tes, lalu push perbaikan atas perintah Tamam
+- Menilai tujuh catatan review dari tiga ronde review otomatis, memperbaiki kode dan tes, lalu push perbaikan atas perintah Tamam
+- Merangkum perubahan yang dibuat maintainer di branch PR A, lalu memperbarui query pembanding `alat/transaksi.sql` untuk kolom barunya
 - Menyiapkan repo bersama ini dan menulis README
 
 Yang diputuskan dan dikerjakan anggota kelompok:

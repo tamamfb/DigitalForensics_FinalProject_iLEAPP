@@ -1,4 +1,4 @@
-Commit f914fb02, run output/photosChangeHistory_05
+Commit 125242bd, run output/photosChangeHistory_06, query alat/transaksi.sql (12 kolom, dibandingkan per Library)
 == Main
 iLEAPP: 155 | SQL: 155
 Hanya di iLEAPP: 0 | Hanya di SQL: 0

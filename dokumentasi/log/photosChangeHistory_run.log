@@ -15,7 +15,7 @@ Run
 
 --------------------------------------------------------------------------------------
 
-[-] last_build [lastBuild] artifact started at 12:58:21 UTC
+[-] last_build [lastBuild] artifact started at 14:01:54 UTC
 iOS version: 15.0.2
 Product: iPhone OS
 Found 9 records for iOS Information
@@ -24,7 +24,7 @@ last_build [lastBuild] artifact completed in 0.2s
 
 [-] ios_version_diagnostic_reports: the iOS version was already read (15.0.2), so the diagnostic reports were not read for it
 
-[1/1] photosChangeHistory [photosChangeHistory] artifact started at 12:58:21 UTC
+[1/1] photosChangeHistory [photosChangeHistory] artifact started at 14:01:54 UTC
 Found 202 records for Photos.sqlite - Change History
 photosChangeHistory [photosChangeHistory] artifact completed in 0.2s
 
@@ -35,4 +35,4 @@ Run time (wall clock) = 00:00:00
 Report generation started.
 Report generation Completed.
 
-Report location: D:\ITS\S1\Semester 7\Foren\Final Project\output\photosChangeHistory_05\iLEAPP_Output_2026-12-13_Sunday_195820
+Report location: D:\ITS\S1\Semester 7\Foren\Final Project\output\photosChangeHistory_06\iLEAPP_Output_2026-12-13_Sunday_210153

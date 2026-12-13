@@ -1,28 +1,33 @@
-Commit f914fb02
+Commit 125242bd
 == unit test
 test_absent_column_reads_as_blank (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_absent_column_reads_as_blank) ... ok
 test_ancestor_folder_name_does_not_make_syndication (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_ancestor_folder_name_does_not_make_syndication) ... ok
+test_blob_context_name_has_no_client (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_blob_context_name_has_no_client) ... ok
 test_both_libraries_in_time_order (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_both_libraries_in_time_order) ... ok
 test_client_only_from_photokit_context (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_client_only_from_photokit_context) ... ok
 test_counts_blank_without_change_table (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_counts_blank_without_change_table) ... ok
 test_counts_blank_without_change_type_column (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_counts_blank_without_change_type_column) ... ok
+test_counts_blank_without_transaction_key (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_counts_blank_without_transaction_key) ... ok
 test_counts_strings_and_entities (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_counts_strings_and_entities) ... ok
+test_deleted_record_beside_an_updated_asset_is_not_a_deleted_asset (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_deleted_record_beside_an_updated_asset_is_not_a_deleted_asset) ... ok
 test_missing_time_stays_blank (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_missing_time_stays_blank) ... ok
-test_source_file_tells_two_main_stores_apart (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_source_file_tells_two_main_stores_apart) ... ok
+test_only_the_keyless_strings_are_skipped (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_only_the_keyless_strings_are_skipped) ... ok
+test_real_change_type_is_counted (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_real_change_type_is_counted) ... ok
 test_store_without_rows_or_history_tables (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_store_without_rows_or_history_tables) ... ok
 test_strings_blank_without_key_column (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_strings_blank_without_key_column) ... ok
 test_transaction_without_changes_or_strings (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_transaction_without_changes_or_strings) ... ok
 test_unknown_entity_and_change_type (admin.test.scripts.test_photos_change_history.TestPhotosChangeHistory.test_unknown_entity_and_change_type) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.225s
+Ran 17 tests in 0.291s
 
 OK
 == test case
 Test case comparison complete: PASS=1
 == pylint
 Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
-== tes baru pada kode 2e7a2a57 (sebelum perbaikan ronde 2)
-FAIL: test_ancestor_folder_name_does_not_make_syndication
-FAIL: test_strings_blank_without_key_column
-Ran 13 tests, FAILED (failures=2)
+== tes baru pada commit f8bdca27 (sebelum perbaikan ronde 3)
+ERROR: test_blob_context_name_has_no_client (TypeError: cannot use a string pattern on a bytes-like object)
+ERROR: test_real_change_type_is_counted (TypeError: tuple indices must be integers or slices, not float)
+FAIL: test_counts_blank_without_transaction_key
+Ran 17 tests, FAILED (failures=1, errors=2)
