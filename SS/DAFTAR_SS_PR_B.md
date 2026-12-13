@@ -101,10 +101,14 @@ $env:PYTHONPATH = "."; $env:TZ = "UTC"
 
 Yang diharapkan: `Ran 12 tests ... OK` dan `PASS=1`.
 
-## B-08 Halaman PR
+## B-08 Halaman PR berstatus Merged
 
-Perlihatkan judul, deskripsi, dan daftar pemeriksaan otomatis. Ambil ulang kalau ada review baru.
+Perlihatkan judul, status Merged, jumlah commit, jumlah pemeriksaan, dan awal deskripsi.
 
 ```powershell
 Start-Process "https://github.com/abrignoni/iLEAPP/pull/3112"
 ```
+
+## B-09 Komentar maintainer dan review otomatis
+
+Di halaman PR yang sama, gulir ke komentar abrignoni tentang perubahan sebelum merge. Perlihatkan komentar itu, review otomatis dengan tiga catatan berstatus Resolved, dan komentar "Mac review completed".

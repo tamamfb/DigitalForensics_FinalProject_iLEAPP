@@ -9,7 +9,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 | Bagian | Pemilik | Status |
 |---|---|---|
 | PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.44 WIB** (merge commit `e8ca28e`). Diuji maintainer di 10 image, 30 pemeriksaan CI lulus |
-| PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
+| PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.59 WIB** (merge commit `3626b6a`), dengan perubahan dari maintainer. 30 pemeriksaan CI lulus |
 | PR C: pesan log versi | Dapunta | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123): dikirim, menunggu pemeriksaan otomatis dan review |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
 
@@ -36,7 +36,7 @@ Instruksi dosen: membuat atau memperbaiki parser di ALEAPP/iLEAPP, mengirim pull
 
 Kelompok 3 mendapat artefak `Photos.sqlite` dan `Syndication.photoslibrary`, dengan masalah "Unsupported version ... iOS 15.0.2" di log iLEAPP.
 
-Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan riwayat perubahan yang belum dibaca iLEAPP. Kami membuat dua parser untuk riwayat itu, masing-masing dikirim sebagai pull request terpisah.
+Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan riwayat perubahan yang belum dibaca iLEAPP. Kami membuat dua parser untuk riwayat itu, masing-masing dikirim sebagai pull request terpisah, dan keduanya sudah di-merge ke iLEAPP: PR A (Change History, #3111) dan PR B (Asset Changes, #3112). PR ketiga (#3123) memperjelas pesan "Unsupported version" itu sendiri, supaya pesannya menyebut versi iOS yang dibaca setiap modul dan tidak terbaca seperti kegagalan.
 
 ## 2. Dataset dan integritas
 
@@ -367,12 +367,12 @@ Screenshot lain yang masih bisa diambil untuk bagian ini: halaman PR berstatus M
 
 | | |
 |---|---|
-| Pull request | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112) |
+| Pull request | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112), status Merged |
 | Branch | `DapuntaRatya:feat/photos-asset-changes` |
-| Commit | `2840009` (kiriman pertama) |
+| Commit | `2840009` (kiriman pertama), lalu `1b77638` dan `88c40bd` dari maintainer |
 | File baru | `scripts/artifacts/photosAssetChanges.py` (168 baris), `admin/test/scripts/test_photos_asset_changes.py` (173 baris), data uji, dan snapshot hasil |
 
-### 7.1 Desain
+### 7.1 Desain (versi yang dikirim)
 
 Satu baris per perubahan (`ACHANGE`) yang jenis objeknya `Asset`, dari kedua database:
 
@@ -403,7 +403,7 @@ Keputusan teknis:
 - `ZCOLUMNS` dan `ZAUTHORTS` tidak ditampilkan karena format dan artinya belum terbukti.
 - Fungsi bantu ditulis sendiri di modul ini dan tidak mengimpor dari modul PR A, supaya kedua PR bisa diterima secara terpisah.
 
-### 7.2 Hasil
+### 7.2 Hasil (versi yang dikirim)
 
 | Pemeriksaan | Main | Syndication | Total |
 |---|---|---|---|
@@ -435,7 +435,7 @@ Client pada baris Update:
 
 Sebagian besar Update berasal dari proses analisis di latar belakang. Baris riwayat menunjukkan bahwa database menyimpan perubahan, bukan bukti tindakan pengguna. Dataset ini tidak memiliki catatan penghapusan foto, sehingga kolom Tombstone kosong di semua baris.
 
-### 7.3 Validasi
+### 7.3 Validasi (versi yang dikirim)
 
 | Cara | Hasil | Bukti |
 |---|---|---|
@@ -449,7 +449,7 @@ Sebagian besar Update berasal dari proses analisis di latar belakang. Baris riwa
 
 Query pembanding ditulis dari spesifikasi kolom, terpisah dari kode parser. Parser membaca tabel satu per satu lalu menggabungkannya di Python, sedangkan query memakai JOIN dan subquery di SQL, jadi kesalahan di salah satunya akan terlihat.
 
-### 7.4 Pengujian
+### 7.4 Pengujian (versi yang dikirim)
 
 | Tes | Hasil |
 |---|---|
@@ -461,7 +461,7 @@ Query pembanding ditulis dari spesifikasi kolom, terpisah dari kode parser. Pars
 
 Log lengkap: [tes_PR_B.txt](dokumentasi/log/tes_PR_B.txt) dan [photosAssetChanges_run.log](dokumentasi/log/photosAssetChanges_run.log).
 
-### 7.5 Status PR
+### 7.5 Proses pull request
 
 Waktu dalam WIB, 13 Desember 2026.
 
@@ -470,12 +470,63 @@ Waktu dalam WIB, 13 Desember 2026.
 | 15.46 | Commit `2840009` dibuat di branch `feat/photos-asset-changes`, berbasis `upstream/main` terbaru (`7f43f59`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
 | 15.51 | PR [#3112](https://github.com/abrignoni/iLEAPP/pull/3112) dibuka ke `abrignoni/iLEAPP` |
 | 15.54 | Satu kalimat deskripsi PR diperjelas: Library dan Source File diperiksa terpisah dari query SQL |
+| 20.02 | Maintainer push commit `1b77638` langsung ke branch kami: melaporkan hanya Insert dan Delete, serta memberi kolom sendiri untuk nilai yang disimpan saat Delete |
+| 20.23 | Maintainer push commit `88c40bd`: merapikan `notes` setelah audit |
+| 21.47 | Maintainer menulis di PR bahwa baris hasil modul sudah ia cocokkan dengan query SQL terpisah di tujuh image dan semuanya cocok. Ia juga menjelaskan perubahan yang ia buat sebelum merge (bagian 7.6) |
+| 21.53 | Review otomatis dijalankan pada commit maintainer `88c40bd` dan memberi 3 catatan. Pemeriksaan Mac oleh maintainer selesai |
+| 21.59 | Maintainer menjawab ketiga catatan dengan "Not changing this one" |
+| **21.59** | **PR #3112 di-merge ke `main` iLEAPP oleh abrignoni**, dengan merge commit [`3626b6a`](https://github.com/abrignoni/iLEAPP/commit/3626b6a5). Ketiga commit (1 dari kami, 2 dari maintainer) masuk ke `main`. Semua 30 pemeriksaan CI lulus |
 
-Pemeriksaan otomatis yang sudah berjalan (Flag PR for Mac review, New Category Alert, Request Test Data) lulus. Pemeriksaan lainnya (Python Lint Check, Python Runtime Contract, Test Cases, Validate Sample Data, Windows Smoke Test, Windows Test Cases) berstatus *action required*, yaitu menunggu maintainer menyetujui run untuk kontributor baru.
+Saat PR dibuka, tiga pemeriksaan otomatis (Flag PR for Mac review, New Category Alert, Request Test Data) langsung lulus. Pemeriksaan lainnya berstatus *action required*, yaitu menunggu maintainer menyetujui run untuk kontributor baru.
 
-Status terakhir: menunggu persetujuan run dan review. Tanggapan selanjutnya dicatat di tabel ini.
+### 7.6 Perubahan oleh maintainer sebelum merge
 
-Screenshot yang perlu diambil untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_B.md](SS/DAFTAR_SS_PR_B.md).
+Bagian 7.1 sampai 7.4 adalah catatan versi yang kami kirim (`2840009`). Versi yang di-merge berbeda dalam hal berikut:
+
+| Hal | Versi yang dikirim | Versi yang di-merge | Alasan menurut maintainer |
+|---|---|---|---|
+| Jenis perubahan | Insert, Update, dan Delete | Hanya Insert dan Delete. Baris Update dibuang di query (`ZCHANGETYPE IS NOT 1`) | Update hampir mencakup semua baris (56.014 dari 57.307 baris Asset di satu image) dan belum bisa dipastikan apa yang berubah. `ZCOLUMNS` terisi di setiap Update, tetapi formatnya belum terbukti |
+| Data Delete | Satu kolom Tombstone Values | Kolom baru Asset UUID, Deletion Reason (as stored), dan Trashed Date, dibaca dari `ZTOMBSTONE0` dan seterusnya. Tombstone Values tetap ada | Nilai yang disimpan Core Data saat Delete berisi UUID aset, alasan penghapusan, dan tanggal masuk sampah. Urutannya mengikuti atribut yang ditandai di model data Photos |
+| iOS 27 | Tidak diuji | Satu posisi tombstone tambahan ikut dibaca | iOS 27 menyimpan satu nilai lebih banyak |
+| Source File | Ada | Dihapus | Kolom Library sudah cukup untuk membedakan database. Sama seperti di PR A |
+| Pengujian | `jess_ios15` saja | `sample_data` berisi 10 image, iOS 15.0.2 sampai 27.2 | Baris pada 10 image itu cocok dengan query SQL terpisah |
+| Ukuran modul | 168 baris | 210 baris | |
+
+Hasil versi yang di-merge pada dataset kami (`jess_ios15`), dijalankan ulang dari merge commit `3626b6a`: **13 baris**, semuanya Insert di library Main, tanpa Delete, sehingga Trashed Date, Deletion Reason, dan Tombstone Values kosong. Angka ini sama dengan jumlah Insert di versi yang kami kirim. Kolomnya sekarang: Timestamp, Trashed Date, Library, Change Type, File Name, Original File Name, Directory, Asset UUID, Deletion Reason (as stored), Client in Context Name, Context Name (as stored), Asset Row ID, Transaction Row, Change Row, dan Tombstone Values (as stored).
+
+Catatan review otomatis pada commit maintainer `88c40bd`:
+
+| No | Catatan reviewer (diringkas) | Tanggapan maintainer |
+|---|---|---|
+| 1 | Deletion Reason bernilai angka 0 berubah menjadi kosong, sehingga tidak bisa dibedakan dari alasan yang tidak ada | Tidak diubah. Di 10 image, alasan penghapusan pada 91 Delete selalu berupa teks atau kosong, tidak pernah angka |
+| 2 | Penafsiran posisi tombstone diterapkan ke semua jenis perubahan, padahal hanya berlaku untuk Delete | Tidak diubah. Tidak ada satu pun dari 2.510 Insert di 10 image yang menyimpan nilai tombstone, dan tidak ada jenis perubahan lain selain Insert, Update, dan Delete |
+| 3 | Kalau UUID yang disimpan saat Delete berbeda dengan UUID aset yang sekarang ada di baris yang sama, data dua aset berbeda bisa tergabung dalam satu baris | Tidak diubah. Tidak ada satu pun dari 91 Delete di 10 image yang masih memiliki aset di baris yang sama |
+
+Pelajaran dari perubahan ini: kami menampilkan semua perubahan, termasuk Update, karena datanya ada dan bisa dicocokkan dengan SQL. Maintainer menilai baris yang tidak bisa dijelaskan isinya tidak membantu pemeriksa, sehingga Update dibuang meskipun jumlahnya paling banyak. Sebaliknya, Delete yang di dataset kami tidak muncul sama sekali justru diberi kolom tambahan, karena di image lain Delete menyimpan UUID, alasan, dan tanggal penghapusan. Pengujian di satu image tidak cukup untuk menilai kolom mana yang berguna.
+
+### 7.7 Hasil akhir
+
+**PR B sudah di-merge** ke `main` repository resmi iLEAPP pada 13 Desember 2026 pukul 21.59 WIB (14.59 UTC). Mulai saat itu `scripts/artifacts/photosAssetChanges.py` menjadi bagian dari iLEAPP.
+
+| | |
+|---|---|
+| Pull request | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112), status Merged |
+| Merge commit | [`3626b6a`](https://github.com/abrignoni/iLEAPP/commit/3626b6a5), di-merge oleh `abrignoni` |
+| Commit kami di `main` | `2840009` |
+| Commit maintainer di `main` | `1b77638`, `88c40bd` |
+| Pemeriksaan CI | 30 dari 30 lulus |
+| Pengujian maintainer | 7 image dicocokkan dengan SQL terpisah menurut komentarnya; `sample_data` berisi 10 image, iOS 15.0.2 sampai 27.2 |
+| Review | 1 ronde review otomatis pada commit maintainer, 3 catatan, ketiganya tidak diubah oleh maintainer |
+
+Bukti: halaman PR #3112 berstatus Merged, dengan 3 commit dan 30 pemeriksaan CI.
+
+![Halaman PR #3112 berstatus Merged](SS/B-08.png)
+
+Komentar maintainer tentang perubahan sebelum merge, review otomatis dengan tiga catatan yang sudah diselesaikan, dan hasil pemeriksaan Mac:
+
+![Komentar maintainer dan review otomatis pada PR #3112](SS/B-09.png)
+
+Screenshot lain untuk bagian ini (hash dataset, tabel sumber, report, pencocokan SQL, dan tes) beserta cara mengambilnya tercantum di [SS/DAFTAR_SS_PR_B.md](SS/DAFTAR_SS_PR_B.md).
 
 ## 8. PR C: pesan log versi
 
@@ -557,9 +608,9 @@ Waktu dalam WIB, 14 Desember 2026.
 
 Saat PR dibuka, pemeriksaan otomatis langsung berjalan dan GitHub menyatakan PR bisa di-merge tanpa konflik.
 
-Status terakhir: menunggu hasil pemeriksaan otomatis dan review. Tanggapan selanjutnya dicatat di tabel ini.
+Pada 14 Desember 2026 pukul 02.19 WIB, 30 dari 30 pemeriksaan otomatis lulus dan pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot iLEAPP meminta data uji untuk modul yang diubah. Menurut bot itu sendiri, permintaan ini tidak menghalangi review: untuk tujuh modul, maintainer dapat membuat data uji dari image miliknya, sedangkan image kami (iOS 15) tidak memiliki data untuk Ph126. PR masih menunggu review maintainer.
 
-Screenshot yang perlu diambil untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
+Cara mengambil screenshot untuk bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
 
 ## 9. Kenapa PR A dan PR B tidak bentrok
 
@@ -584,22 +635,23 @@ Supaya tetap begitu, PR B harus:
 3. Memakai nama artefak yang berbeda ("Photos.sqlite - Asset Changes"). Nama yang sama akan ditolak iLEAPP saat dimuat.
 4. Tidak mengubah file bersama seperti `scripts/ilapfuncs.py` atau `admin/data/artifact_categories.json`. Kategori `Photos.sqlite` sudah ada.
 
-Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digabung karena membaca tabel yang sama. Kalau diminta, penggabungannya dikerjakan saat itu.
+Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digabung karena membaca tabel yang sama. Hal itu tidak terjadi. Kedua PR di-merge terpisah pada 13 Desember 2026 (PR A pukul 21.44 WIB, PR B pukul 21.59 WIB), dan maintainer menyebut keduanya saling melengkapi: PR A menunjukkan aktivitas per transaksi, PR B menunjukkan aset mana yang berubah.
 
 ## 10. Batasan
 
-- Hasil hanya diuji pada satu image dengan iOS 15.0.2. Versi lain belum terbukti.
+- Pengujian kami hanya memakai satu image dengan iOS 15.0.2. Versi lain diuji oleh maintainer sebelum merge (bagian 6.6 dan 7.6), bukan oleh kami.
 - Baris riwayat menunjukkan proses yang menyimpan perubahan ke database. Baris itu tidak membuktikan tindakan pengguna.
 - Arti nama konteks tidak didokumentasikan Apple, jadi ditampilkan apa adanya.
 - iOS dapat memangkas riwayat lama. Tidak adanya catatan Delete tidak membuktikan foto tidak pernah dihapus.
-- Dataset ini tidak punya catatan penghapusan foto, sehingga perilaku untuk foto terhapus di PR B hanya bisa diuji dengan database buatan.
+- Dataset ini tidak punya catatan penghapusan foto, sehingga kami hanya bisa menguji perilaku untuk foto terhapus dengan database buatan. Kolom khusus Delete di versi yang di-merge ditambahkan dan diuji maintainer pada image lain.
+- Versi PR B yang di-merge hanya melaporkan Insert dan Delete. Baris Update ada di database tetapi tidak ditampilkan, karena isi perubahannya belum bisa dijelaskan.
 
 ## 11. Kontribusi anggota
 
 | Anggota | Kontribusi |
 |---|---|
 | Tamam | PR A (desain, implementasi, pengujian, pengiriman), repo bersama, bagian 1 sampai 6 laporan |
-| Dapunta | PR B, bagian 7 laporan |
+| Dapunta | PR B, PR C, bagian 7 dan 8 laporan |
 
 ## 12. Referensi
 
