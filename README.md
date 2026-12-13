@@ -8,7 +8,7 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 
 | Bagian | Pemilik | Status |
 |---|---|---|
-| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, sudah diuji maintainer di 10 image dan semua CI lulus. Tiga ronde review otomatis (7 catatan) sudah ditindaklanjuti dan perbaikannya diterima maintainer. Menunggu merge |
+| PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.44 WIB** (merge commit `e8ca28e`). Diuji maintainer di 10 image, 30 pemeriksaan CI lulus |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
 | PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
 | Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
@@ -287,6 +287,8 @@ Waktu dalam WIB, 13 Desember 2026.
 | 21.01 | Commit perbaikan `125242b` di-push ke branch yang sama |
 | 21.09 | Maintainer membalas catatan no. 5, 6, dan 7 dengan "Not changing this one", karena kasusnya tidak muncul di 11 image yang ia jalankan. Saat itu ia belum melihat commit `125242b` |
 | 21.37 | Maintainer meralat: ia menyatakan perbaikan di `125242b` benar dan akan dipertahankan, dan hasil di image yang ia jalankan ulang tidak berubah. Semua 30 pemeriksaan CI lulus untuk `125242b` |
+| 21.42 | Review otomatis keempat dijalankan pada `125242b` dan memberi 3 catatan. Maintainer menolak ketiganya pada 21.44 |
+| **21.44** | **PR #3111 di-merge ke `main` iLEAPP oleh abrignoni**, dengan merge commit [`e8ca28e`](https://github.com/abrignoni/iLEAPP/commit/e8ca28ebd1c7dd4e661ba545fcdbf41e93dd8f57). Keenam commit (4 dari kami, 2 dari maintainer) masuk ke `main` |
 
 Catatan review pertama dan tindak lanjutnya:
 
@@ -330,9 +332,35 @@ Ketiga tes baru gagal pada `f8bdca2` (2 error, 1 hasil salah) dan lulus setelah 
 
 Awalnya maintainer menolak ketiga catatan itu karena kasusnya tidak ada di image yang ia uji. Pesan itu bersilangan dengan commit kami. Setelah melihat `125242b`, ia menerima perbaikannya. Tidak ada perubahan kode yang diminta lagi.
 
-Status terakhir (13 Desember 2026, 21.37 WIB): PR masih Open, 30 pemeriksaan CI lulus, dan maintainer sudah menerima isi PR beserta perbaikan kami. Yang tersisa tinggal merge oleh maintainer. Tanggapan selanjutnya dicatat di tabel ini.
+Catatan review keempat (pada commit `125242b`, dua menit sebelum merge):
 
-Screenshot yang perlu diambil untuk bagian ini: halaman PR, ketujuh catatan review, ketiga komentar maintainer (termasuk ralat pukul 21.37), dan daftar commit (termasuk commit maintainer).
+| No | Catatan reviewer (diringkas) | Tanggapan maintainer |
+|---|---|---|
+| 8 | Nama file dibandingkan dengan huruf besar-kecil persis, jadi database bernama `photos.sqlite` di seeker yang tidak membedakan huruf akan dilewati | Tidak diubah. iOS selalu menamai filenya `Photos.sqlite`, dan begitu juga di semua image yang ia jalankan |
+| 9 | Nama entitas yang tersimpan sebagai BLOB dan teks dalam satu transaksi membuat pengurutan gagal dengan `TypeError` | Tidak diubah. Kasus ini hanya terjadi kalau tabel nama rusak, dan tidak muncul di 10 image yang ia jalankan |
+| 10 | Timestamp yang tersimpan sebagai TEXT di samping angka membuat pengurutan akhir gagal | Tidak diubah. Kasus ini hanya terjadi kalau nilai waktu rusak, dan tidak muncul di 10 image yang ia jalankan |
+
+Tidak ada tindakan dari kami untuk ronde ini. Maintainer memutuskan sendiri dan langsung melakukan merge.
+
+### 6.6 Hasil akhir
+
+**PR A sudah di-merge** ke `main` repository resmi iLEAPP pada 13 Desember 2026 pukul 21.44 WIB (14.44 UTC). Mulai saat itu `scripts/artifacts/photosChangeHistory.py` menjadi bagian dari iLEAPP.
+
+| | |
+|---|---|
+| Pull request | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111), status Merged |
+| Merge commit | [`e8ca28e`](https://github.com/abrignoni/iLEAPP/commit/e8ca28ebd1c7dd4e661ba545fcdbf41e93dd8f57), di-merge oleh `abrignoni` |
+| Commit kami di `main` | `45474d7`, `2e7a2a5`, `f914fb0`, `125242b` |
+| Commit maintainer di `main` | `9734ebc`, `f8bdca2` |
+| Pemeriksaan CI | 30 dari 30 lulus |
+| Pengujian maintainer | 10 image, iOS 14.3 sampai 26.5.2, semua baris cocok |
+| Review | 4 ronde review otomatis, 10 catatan. 7 kami perbaiki (no. 2 akhirnya diselesaikan maintainer dengan menghapus Source File), 3 ditolak maintainer |
+
+Bukti: daftar commit di branch `main` iLEAPP. Merge commit `e8ca28e` ada di atas, disusul commit kami dan commit maintainer.
+
+![Daftar commit di main iLEAPP setelah PR #3111 di-merge](SS/A-01.png)
+
+Screenshot lain yang masih bisa diambil untuk bagian ini: halaman PR berstatus Merged, catatan review, dan komentar maintainer (termasuk ralat pukul 21.37).
 
 ## 7. PR B: Asset Changes (Dapunta)
 
