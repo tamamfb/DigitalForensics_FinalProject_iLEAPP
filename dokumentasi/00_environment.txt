@@ -7,7 +7,7 @@ git           : git version 2.55.0.windows.2
 gh            : gh version 2.96.0 (2026-07-02)
 iLEAPP        : iLEAPP 2026.5.1-dev
 Basis upstream: 7f43f59ff52cb3e3897be4d7dac0067fb7766aff
-Commit PR A   : 45474d71fda0cbdfe1df0e92c47142c7eddd4845
+Commit PR A   : 45474d71fda0cbdfe1df0e92c47142c7eddd4845 (kiriman pertama), 2e7a2a57c73253d9c9de9ed7226afb3f4e089e1e (perbaikan setelah review)
 Branch PR A   : feat/photos-change-history
 
 Paket penting di .venv:
