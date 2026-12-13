@@ -360,6 +360,8 @@ Bukti: daftar commit di branch `main` iLEAPP. Merge commit `e8ca28e` ada di atas
 
 ![Daftar commit di main iLEAPP setelah PR #3111 di-merge](SS/A-01.png)
 
+Commit bertanda "abrignoni and claude" adalah commit maintainer. Maintainer iLEAPP sendiri mencantumkan Claude sebagai co-author di commit-nya, sesuai aturan repo mereka. Keempat commit kami hanya atas nama `tamamfb`, sesuai keputusan di bagian 11.
+
 Screenshot lain yang masih bisa diambil untuk bagian ini: halaman PR berstatus Merged, catatan review, dan komentar maintainer (termasuk ralat pukul 21.37).
 
 ## 7. PR B: Asset Changes (Dapunta)
