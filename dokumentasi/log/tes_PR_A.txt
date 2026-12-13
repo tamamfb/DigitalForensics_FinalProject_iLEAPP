@@ -1,0 +1,19 @@
+== unit test
+test_absent_column_reads_as_blank (test_photos_change_history.TestPhotosChangeHistory.test_absent_column_reads_as_blank) ... ok
+test_both_libraries_in_time_order (test_photos_change_history.TestPhotosChangeHistory.test_both_libraries_in_time_order) ... ok
+test_client_only_from_photokit_context (test_photos_change_history.TestPhotosChangeHistory.test_client_only_from_photokit_context) ... ok
+test_counts_strings_and_entities (test_photos_change_history.TestPhotosChangeHistory.test_counts_strings_and_entities) ... ok
+test_missing_time_stays_blank (test_photos_change_history.TestPhotosChangeHistory.test_missing_time_stays_blank) ... ok
+test_store_without_rows_or_history_tables (test_photos_change_history.TestPhotosChangeHistory.test_store_without_rows_or_history_tables) ... ok
+test_transaction_without_changes_or_strings (test_photos_change_history.TestPhotosChangeHistory.test_transaction_without_changes_or_strings) ... ok
+test_unknown_entity_and_change_type (test_photos_change_history.TestPhotosChangeHistory.test_unknown_entity_and_change_type) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.120s
+
+OK
+== test case
+
+Test case comparison complete: PASS=1
+== pylint
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)

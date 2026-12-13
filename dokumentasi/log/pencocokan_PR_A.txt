@@ -1,0 +1,6 @@
+== Main
+iLEAPP: 155 | SQL: 155
+Hanya di iLEAPP: 0 | Hanya di SQL: 0
+== Syndication
+iLEAPP: 47 | SQL: 47
+Hanya di iLEAPP: 0 | Hanya di SQL: 0

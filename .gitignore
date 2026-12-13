@@ -1,0 +1,10 @@
+# Barang bukti dan file besar, tidak di-upload
+/2022 CTF - iOS Full File System/
+/2022 CTF - iOS Full File System.zip
+/db/
+/output/
+
+# Clone iLEAPP untuk PR, punya repo sendiri (fork masing-masing)
+/iLEAPP-dev/
+
+__pycache__/
