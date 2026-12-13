@@ -9,9 +9,9 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 | Bagian | Pemilik | Status |
 |---|---|---|
 | PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): dikirim, mendapat 2 catatan review otomatis, sudah diperbaiki, menunggu review berikutnya |
-| PR B: Photos.sqlite - Asset Changes | Dapunta | Belum dimulai |
+| PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): dikirim, menunggu persetujuan maintainer untuk pemeriksaan otomatis dan review |
 | PR C: pesan log versi (opsional) | Siapa pun | Belum dimulai |
-| Laporan (README ini) | Berdua | Bagian Tamam terisi, bagian Dapunta belum |
+| Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
 
 Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RENCANA_KERJA.md](RENCANA_KERJA.md).
 
@@ -473,6 +473,7 @@ Kalau PR B atau laporan juga dibantu AI, tambahkan di daftar ini. Aturan repo iL
 |---|---|
 | [Repository iLEAPP](https://github.com/abrignoni/iLEAPP) | Kode sumber dan panduan kontribusi |
 | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111) | PR A |
+| [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112) | PR B |
 | [NSPersistentHistoryChangeType](https://developer.apple.com/documentation/coredata/nspersistenthistorychangetype) | Arti nilai Insert, Update, Delete |
 | [Dataset Digital Corpora](https://digitalcorpora.s3.amazonaws.com/corpora/scenarios/magnet/2022%20CTF%20-%20iOS%20Full%20File%20System.zip) | Sumber image |
 | [Repo Tugas 2](https://github.com/tamamfb/DigitalForensics_Assignment2_iLEAPP) | Log iLEAPP awal dan temuan N-02 |
