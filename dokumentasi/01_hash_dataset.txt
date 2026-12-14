@@ -7,3 +7,6 @@ a6d180aff36c9b37ec9a3819f3d98af46efc9c47b36a8a7b58cde791049b38c2 *2022 CTF - iOS
 
 Dihitung ulang 2026-12-13 14:03 UTC, setelah run photosChangeHistory_06 (commit 125242bd):
 a6d180aff36c9b37ec9a3819f3d98af46efc9c47b36a8a7b58cde791049b38c2 *2022 CTF - iOS Full File System/Jess_CTF_iPhone8/fb028ddefa8af7df5b12d3e729f075d150637a31_files_full.zip
+
+Dihitung ulang 2026-12-14 16:02 UTC di laptop Dapunta, setelah PR B dan PR C di-merge:
+a6d180aff36c9b37ec9a3819f3d98af46efc9c47b36a8a7b58cde791049b38c2 *2022 CTF - iOS Full File System/Jess_CTF_iPhone8/fb028ddefa8af7df5b12d3e729f075d150637a31_files_full.zip

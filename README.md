@@ -25,7 +25,7 @@ Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RE
 6. [PR A: Change History (Tamam)](#6-pr-a-change-history-tamam)
 7. [PR B: Asset Changes (Dapunta)](#7-pr-b-asset-changes-dapunta)
 8. [PR C: pesan log versi](#8-pr-c-pesan-log-versi)
-9. [Kenapa PR A dan PR B tidak bentrok](#9-kenapa-pr-a-dan-pr-b-tidak-bentrok)
+9. [Kenapa ketiga PR tidak bentrok](#9-kenapa-ketiga-pr-tidak-bentrok)
 10. [Batasan](#10-batasan)
 11. [Kontribusi anggota](#11-kontribusi-anggota)
 12. [Referensi](#12-referensi)
@@ -38,6 +38,12 @@ Kelompok 3 mendapat artefak `Photos.sqlite` dan `Syndication.photoslibrary`, den
 
 Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan riwayat perubahan yang belum dibaca iLEAPP. Kami membuat dua parser untuk riwayat itu, masing-masing dikirim sebagai pull request terpisah, dan keduanya sudah di-merge ke iLEAPP: PR A (Change History, #3111) dan PR B (Asset Changes, #3112). PR ketiga (#3123) memperjelas pesan "Unsupported version" itu sendiri, supaya pesannya menyebut versi iOS yang dibaca setiap modul dan tidak terbaca seperti kegagalan. PR ini juga sudah di-merge, dan maintainer menerapkan format pesan yang sama ke semua modul Photos.
 
+| PR | Pemilik | Isi | Di-merge ke `main` iLEAPP |
+|---|---|---|---|
+| [#3111](https://github.com/abrignoni/iLEAPP/pull/3111) Change History | Tamam | Modul baru `photosChangeHistory.py`: satu baris per transaksi riwayat perubahan (bagian 6) | 13 Desember 2026, 21.44 WIB (`e8ca28e`) |
+| [#3112](https://github.com/abrignoni/iLEAPP/pull/3112) Asset Changes | Dapunta | Modul baru `photosAssetChanges.py`: satu baris per foto atau video yang ditambahkan atau dihapus (bagian 7) | 13 Desember 2026, 21.59 WIB (`3626b6a`) |
+| [#3123](https://github.com/abrignoni/iLEAPP/pull/3123) Pesan versi | Dapunta | Teks pesan "Unsupported version" di 8 modul Photos diganti dengan pesan yang menyebut rentang iOS modul. Maintainer memperluasnya ke 34 modul (bagian 8) | 14 Desember 2026, 21.57 WIB (`dfaeca6`) |
+
 ## 2. Dataset dan integritas
 
 | | |
@@ -48,7 +54,7 @@ Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan
 | SHA-256 | `a6d180aff36c9b37ec9a3819f3d98af46efc9c47b36a8a7b58cde791049b38c2` |
 | MD5 | `448db62270f86a773788f5d07b899f6f` |
 
-Hash sama dengan nilai di laporan GrayKey dan di Tugas 2, dan tetap sama setelah pengerjaan PR A ([01_hash_dataset.txt](dokumentasi/01_hash_dataset.txt)). Dataset hanya dibaca. Database dibuka dari salinan di folder `db/`.
+Hash sama dengan nilai di laporan GrayKey dan di Tugas 2, dan tetap sama setelah pengerjaan PR A, PR B, dan PR C ([01_hash_dataset.txt](dokumentasi/01_hash_dataset.txt)). Hitungan terakhir dilakukan 14 Desember 2026 pukul 16.02 UTC di laptop Dapunta. Dataset hanya dibaca. Database dibuka dari salinan di folder `db/`.
 
 ## 3. Lingkungan kerja
 
@@ -62,6 +68,18 @@ Environment laptop Tamam saat PR A dibuat ([00_environment.txt](dokumentasi/00_e
 | Git | 2.55.0.windows.2 |
 | GitHub CLI | 2.96.0 |
 | iLEAPP | 2026.5.1-dev, basis commit `7f43f59ff52cb3e3897be4d7dac0067fb7766aff` (13 Desember 2026) |
+| Paket tambahan | `pylint` 4.2.0, selain isi `requirements.txt` iLEAPP |
+
+Environment laptop Dapunta saat PR B dan PR C dibuat:
+
+| Komponen | Versi |
+|---|---|
+| OS | Windows 11 (build 26300) |
+| Python di `.venv` | 3.12.1, dibuat dengan `uv venv --python 3.12` |
+| uv | 0.13.14 |
+| Git | 2.43.0.windows.1 |
+| GitHub CLI | 2.93.0 |
+| iLEAPP | 2026.5.1-dev. PR B berbasis commit `7f43f59` (sama dengan PR A), PR C berbasis commit `52531fa` (13 Desember 2026, setelah PR A dan PR B di-merge) |
 | Paket tambahan | `pylint` 4.2.0, selain isi `requirements.txt` iLEAPP |
 
 Environment Tugas 2 tidak bisa dipakai karena iLEAPP terbaru butuh paket `heicreader`.
@@ -119,6 +137,12 @@ Langkah berikutnya (branch, data pembanding, parser, tes) ada di bagian 8 sampai
 - Tes bawaan iLEAPP di Windows banyak yang gagal walaupun kodenya tidak diubah (151 failures dan 262 errors di laptop Tamam), kebanyakan karena file terkunci. `check_vendored.py` juga gagal karena Git mengubah akhir baris. Yang perlu dipastikan hanya bahwa tes modul sendiri lulus. Hasil resmi terlihat dari pemeriksaan otomatis di GitHub.
 - Satu tes, `test_raw_image_seeker`, gagal kalau repo ada di drive D sementara folder sementara Windows ada di drive C. Penyebabnya lokasi folder, bukan kode kita.
 
+### Catatan dari pengerjaan PR B dan PR C
+
+- Di Windows, file database sementara dalam tes tidak bisa dihapus selama koneksi SQLite masih terbuka. Blok `with sqlite3.connect(...)` tidak menutup koneksi, jadi koneksi perlu ditutup dengan `close()`. Tes bawaan `test_ph050_syndication_diagnostics.py` gagal dengan `PermissionError` karena hal ini, juga di `upstream/main` tanpa perubahan kita.
+- Sebelum membuat branch PR baru, ambil `upstream/main` terbaru (`git fetch upstream`). PR C dibuat setelah PR A dan PR B di-merge, jadi basisnya harus sudah memuat kedua PR itu.
+- Email di `git config` menentukan akun GitHub yang dikreditkan untuk commit, bukan akun yang melakukan push. Pakai email yang terdaftar di akun GitHub sendiri, atau alamat `ID+USERNAME@users.noreply.github.com` dari akun itu.
+
 ## 4. Struktur repo
 
 ```text
@@ -126,17 +150,28 @@ Final Project/
 ├── README.md                  laporan dan panduan bersama (file ini)
 ├── RENCANA_KERJA.md           rencana kerja lengkap
 ├── PR_A_DESKRIPSI.md          isi deskripsi PR A yang dikirim
+├── PR_B_DESKRIPSI.md          isi deskripsi PR B yang dikirim
+├── PR_C_DESKRIPSI.md          isi deskripsi PR C yang dikirim
 ├── photosChangeHistory.ilprofile   profil iLEAPP berisi modul PR A saja
+├── photosAssetChanges.ilprofile    profil iLEAPP berisi modul PR B saja
+├── pesan.ilprofile            profil iLEAPP untuk PR C (16 artefak, bagian 8.2)
 ├── alat/
 │   ├── ambil_db.py            salin Photos.sqlite (+ -wal, -shm) dari ZIP dataset
 │   ├── ekspor_sql.py          jalankan query SQL dan simpan hasilnya sebagai TSV
 │   ├── bandingkan.py          bandingkan TSV iLEAPP dengan TSV query SQL
-│   └── transaksi.sql          query pembanding PR A
+│   ├── transaksi.sql          query pembanding PR A
+│   ├── aset.sql               query pembanding PR B
+│   └── cek_aset.py            cek jenis perubahan Asset dan selisih waktu Insert (PR B)
 ├── dokumentasi/
 │   ├── 00_environment.txt     versi alat dan commit
 │   ├── 01_hash_dataset.txt    hash dataset setelah pengerjaan
-│   └── log/                   log run iLEAPP, hasil pencocokan, hasil tes
-└── SS/                        screenshot untuk laporan
+│   └── log/
+│       ├── photosChangeHistory_run.log, pencocokan_PR_A.txt, tes_PR_A.txt     PR A
+│       ├── photosAssetChanges_run.log, pencocokan_PR_B.txt, tes_PR_B.txt      PR B
+│       └── pesan_sebelum.log, pesan_sesudah.log, tes_PR_C.txt                 PR C
+└── SS/                        screenshot untuk laporan (A-xx, B-xx, C-xx)
+    ├── DAFTAR_SS_PR_B.md      cara mengambil screenshot PR B
+    └── DAFTAR_SS_PR_C.md      cara mengambil screenshot PR C
 
 Tidak di-upload (lihat .gitignore):
 ├── 2022 CTF - iOS Full File System/   dataset
@@ -147,7 +182,7 @@ Tidak di-upload (lihat .gitignore):
 
 `db/` dan `output/` berisi data dari barang bukti, jadi tetap di laptop masing-masing.
 
-Supaya tidak bentrok saat `git pull`, setiap orang mengubah bagian README miliknya sendiri: Tamam bagian 6, Dapunta bagian 7. Bagian lain diubah setelah dibicarakan.
+Supaya tidak bentrok saat `git pull`, setiap orang mengubah bagian README miliknya sendiri: Tamam bagian 6, Dapunta bagian 7 dan 8. Bagian lain diubah setelah dibicarakan.
 
 ## 5. Analisis masalah
 
@@ -163,11 +198,11 @@ Log Tugas 2 memuat 14 pesan "Unsupported version ... iOS 15.0.2". Semuanya beras
 | Ph096, Ph097, Ph098 | 16, 17, 18 | 6 |
 | Ph126 | 26 sampai 27 | 2 |
 
-Modul untuk iOS 15 (Ph095) tetap berjalan dan menghasilkan 33 baris. Mengubah batas versi modul lain tidak menambah bukti dan berisiko memberi label yang salah.
+Modul untuk iOS 15 (Ph095) tetap berjalan dan menghasilkan 33 baris. Mengubah batas versi modul lain tidak menambah bukti dan berisiko memberi label yang salah. Yang bisa diperbaiki adalah teks pesannya, supaya tidak terbaca seperti kegagalan. Perbaikan ini dikerjakan di PR C (bagian 8).
 
 ### 5.2 Data yang belum dibaca
 
-Kedua database foto menyimpan riwayat perubahan Core Data di tabel `ATRANSACTION`, `ACHANGE`, dan `ATRANSACTIONSTRING`. Pada 13 Desember 2026, tidak ada modul Photos di iLEAPP yang membacanya. Modul serupa sudah ada untuk database Screen Time (`screenTimeStore.py`), dan modul itu jadi acuan gaya kode kami.
+Kedua database foto menyimpan riwayat perubahan Core Data di tabel `ATRANSACTION`, `ACHANGE`, dan `ATRANSACTIONSTRING`. Pada 13 Desember 2026, tidak ada modul Photos di iLEAPP yang membacanya. Modul serupa sudah ada untuk database Screen Time (`screenTimeStore.py`), dan modul itu jadi acuan gaya kode kami. Riwayat ini sekarang dibaca oleh dua modul hasil kelompok kami: PR A per transaksi (bagian 6) dan PR B per foto atau video (bagian 7).
 
 | | Main (`PhotoData/Photos.sqlite`) | Syndication |
 |---|---|---|
@@ -653,9 +688,9 @@ Sebelum merge, maintainer menambahkan satu commit, `f7eaf29` "Use the clear vers
 
 Deskripsi PR juga diedit maintainer supaya sesuai dengan cakupan baru. Format pesan yang kami usulkan dipakai apa adanya untuk semua modul tambahan.
 
-## 9. Kenapa PR A dan PR B tidak bentrok
+## 9. Kenapa ketiga PR tidak bentrok
 
-Bagian ini menjawab kekhawatiran bahwa dua PR yang dikerjakan paralel akan bentrok.
+Bagian ini menjawab kekhawatiran bahwa PR yang dikerjakan paralel akan bentrok.
 
 PR A hanya **menambah** lima file baru dan tidak mengubah satu pun file yang sudah ada di iLEAPP:
 
@@ -678,9 +713,11 @@ Supaya tetap begitu, PR B harus:
 
 Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digabung karena membaca tabel yang sama. Hal itu tidak terjadi. Kedua PR di-merge terpisah pada 13 Desember 2026 (PR A pukul 21.44 WIB, PR B pukul 21.59 WIB), dan maintainer menyebut keduanya saling melengkapi: PR A menunjukkan aktivitas per transaksi, PR B menunjukkan aset mana yang berubah.
 
+PR C dibuat setelah PR A dan PR B di-merge, dari `upstream/main` commit `52531fa` yang sudah memuat keduanya. PR C hanya mengubah 8 modul `Ph*.py` yang sudah ada dan menambah satu file tes baru (`test_photos_version_messages.py`). Tidak ada satu pun file yang juga diubah PR A atau PR B, sehingga PR C bisa di-merge tanpa konflik.
+
 ## 10. Batasan
 
-- Pengujian kami hanya memakai satu image dengan iOS 15.0.2. Versi lain diuji oleh maintainer sebelum merge (bagian 6.6 dan 7.6), bukan oleh kami.
+- Pengujian kami hanya memakai satu image dengan iOS 15.0.2. Versi lain diuji oleh maintainer sebelum merge (bagian 6.6, 7.6, dan 8.5), bukan oleh kami.
 - Baris riwayat menunjukkan proses yang menyimpan perubahan ke database. Baris itu tidak membuktikan tindakan pengguna.
 - Arti nama konteks tidak didokumentasikan Apple, jadi ditampilkan apa adanya.
 - iOS dapat memangkas riwayat lama. Tidak adanya catatan Delete tidak membuktikan foto tidak pernah dihapus.
@@ -693,7 +730,7 @@ Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digab
 | Anggota | Kontribusi |
 |---|---|
 | Tamam | PR A (desain, implementasi, pengujian, pengiriman), repo bersama, bagian 1 sampai 6 laporan |
-| Dapunta | PR B, PR C, bagian 7 dan 8 laporan |
+| Dapunta | PR B dan PR C (desain, implementasi, pengujian, pengiriman), bagian 7 dan 8 laporan, serta pelengkap PR B dan PR C di bagian 1 sampai 5, 9, dan 10 |
 
 ## 12. Referensi
 
@@ -703,6 +740,7 @@ Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digab
 | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111) | PR A |
 | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112) | PR B |
 | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123) | PR C |
+| [Scott Koenig, iLEAPP parsers: Photos.sqlite queries](https://theforensicscooter.com/2024/05/18/ileapp-parsers-photos-sqlite-queries/) | Riset asal modul `Ph*.py` yang pesannya diubah di PR C |
 | [NSPersistentHistoryChangeType](https://developer.apple.com/documentation/coredata/nspersistenthistorychangetype) | Arti nilai Insert, Update, Delete |
 | [Dataset Digital Corpora](https://digitalcorpora.s3.amazonaws.com/corpora/scenarios/magnet/2022%20CTF%20-%20iOS%20Full%20File%20System.zip) | Sumber image |
 | [Repo Tugas 2](https://github.com/tamamfb/DigitalForensics_Assignment2_iLEAPP) | Log iLEAPP awal dan temuan N-02 |

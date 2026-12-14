@@ -16,3 +16,19 @@ numpy              1.26.4
 packaging          26.4
 pandas             3.0.6
 pylint             4.2.0
+
+Dicatat: 2026-12-14 16:02 UTC di laptop Dapunta (PR B dan PR C)
+
+OS            : Microsoft Windows [Version 10.0.26300.10251]
+Python venv   : Python 3.12.1
+uv            : uv 0.13.14 (4cfccfead 2026-12-10 x86_64-pc-windows-msvc)
+git           : git version 2.43.0.windows.1
+gh            : gh version 2.93.0 (2026-05-27)
+iLEAPP        : iLEAPP 2026.5.1-dev
+pylint        : 4.2.0
+Basis PR B    : 7f43f59ff52cb3e3897be4d7dac0067fb7766aff
+Commit PR B   : 2840009ee3bf4a5891135f7e2c4ab79d0aa82550
+Branch PR B   : feat/photos-asset-changes
+Basis PR C    : 52531fa9e94cdd151cedc2ad83a761a27a063be2
+Commit PR C   : 49781e7e8125036eea3860ad695782dddcf0ebc9 (semula 9f378b4d, isi sama)
+Branch PR C   : fix/photos-version-message
