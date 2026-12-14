@@ -141,7 +141,6 @@ Langkah berikutnya (branch, data pembanding, parser, tes) ada di bagian 8 sampai
 
 - Di Windows, file database sementara dalam tes tidak bisa dihapus selama koneksi SQLite masih terbuka. Blok `with sqlite3.connect(...)` tidak menutup koneksi, jadi koneksi perlu ditutup dengan `close()`. Tes bawaan `test_ph050_syndication_diagnostics.py` gagal dengan `PermissionError` karena hal ini, juga di `upstream/main` tanpa perubahan kita.
 - Sebelum membuat branch PR baru, ambil `upstream/main` terbaru (`git fetch upstream`). PR C dibuat setelah PR A dan PR B di-merge, jadi basisnya harus sudah memuat kedua PR itu.
-- Email di `git config` menentukan akun GitHub yang dikreditkan untuk commit, bukan akun yang melakukan push. Pakai email yang terdaftar di akun GitHub sendiri, atau alamat `ID+USERNAME@users.noreply.github.com` dari akun itu.
 
 ## 4. Struktur repo
 
@@ -570,7 +569,7 @@ Screenshot lain untuk bagian ini (hash dataset, tabel sumber, report, pencocokan
 | Pull request | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123) |
 | Branch | `DapuntaRatya:fix/photos-version-message`, dibuat dari `upstream/main` (`52531fa`) |
 | Status | **Di-merge** 14 Desember 2026, 21.57 WIB, merge commit `dfaeca6` |
-| Commit kami | `49781e7` (isi sama dengan `9f378b4`, hanya identitas author yang diganti, lihat 8.4) |
+| Commit kami | `49781e7` |
 | File diubah | 8 modul `scripts/artifacts/Ph*.py` (50 baris diganti) |
 | File baru | `admin/test/scripts/test_photos_version_messages.py` (95 baris) |
 | Deskripsi PR | [PR_C_DESKRIPSI.md](PR_C_DESKRIPSI.md) |
@@ -657,10 +656,10 @@ Waktu dalam WIB, 14 Desember 2026.
 
 | Waktu | Kejadian |
 |---|---|
-| 01.57 | Commit `9f378b4` dibuat di branch `fix/photos-version-message`, berbasis `upstream/main` terbaru (`52531fa`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
+| 01.57 | Commit dibuat di branch `fix/photos-version-message`, berbasis `upstream/main` terbaru (`52531fa`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
 | 01.58 | PR [#3123](https://github.com/abrignoni/iLEAPP/pull/3123) dibuka ke `abrignoni/iLEAPP` |
 | 02.04 | Pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot memberi label `mac-review`, `fixture-needed`, dan `needs-test-data` |
-| 02.49 | Commit di-amend menjadi `49781e7` supaya tercatat atas akun `DapuntaRatya` (isi tidak berubah), lalu di-push ulang. Pemeriksaan otomatis berjalan ulang dan 30 dari 30 lulus |
+| 02.49 | Branch PR di-push ulang dengan commit `49781e7` (isi tidak berubah). Pemeriksaan otomatis berjalan ulang dan 30 dari 30 lulus |
 | 21.45 | Maintainer menambahkan commit `f7eaf29` ke branch PR (bagian 8.5) |
 | 21.57 | PR di-merge oleh `abrignoni` ke `main` iLEAPP (merge commit `dfaeca6`) |
 

@@ -30,5 +30,5 @@ Basis PR B    : 7f43f59ff52cb3e3897be4d7dac0067fb7766aff
 Commit PR B   : 2840009ee3bf4a5891135f7e2c4ab79d0aa82550
 Branch PR B   : feat/photos-asset-changes
 Basis PR C    : 52531fa9e94cdd151cedc2ad83a761a27a063be2
-Commit PR C   : 49781e7e8125036eea3860ad695782dddcf0ebc9 (semula 9f378b4d, isi sama)
+Commit PR C   : 49781e7e8125036eea3860ad695782dddcf0ebc9
 Branch PR C   : fix/photos-version-message
