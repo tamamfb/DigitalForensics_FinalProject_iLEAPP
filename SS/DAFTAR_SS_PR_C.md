@@ -22,7 +22,7 @@ Set-Location "$FP\iLEAPP-dev"
 git branch --show-current; git log --oneline -1; git diff --stat upstream/main...HEAD
 ```
 
-Yang harus terlihat: branch `fix/photos-version-message`, commit `9f378b4`, dan 9 file (8 file `Ph*.py` dan file tes baru).
+Yang harus terlihat: branch `fix/photos-version-message`, commit `49781e7`, dan 9 file (8 file `Ph*.py` dan file tes baru).
 
 ## C-02: log sebelum perubahan
 
@@ -64,4 +64,4 @@ Yang harus terlihat: `Ran 2 tests ... OK` dan `Your code has been rated at 10.00
 
 ## C-06: halaman PR
 
-Diambil setelah PR dikirim. Buka halaman PR di browser dan ambil screenshot yang memperlihatkan judul, status, jumlah commit dan file, serta deskripsi.
+Diambil setelah PR di-merge. Buka halaman PR di browser dan ambil screenshot yang memperlihatkan judul, status Merged, jumlah commit dan file, serta deskripsi.

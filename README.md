@@ -10,8 +10,8 @@ Repo ini dipakai bersama untuk progress, environment, skrip pengujian, dan lapor
 |---|---|---|
 | PR A: Photos.sqlite - Change History | Tamam | [abrignoni/iLEAPP#3111](https://github.com/abrignoni/iLEAPP/pull/3111): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.44 WIB** (merge commit `e8ca28e`). Diuji maintainer di 10 image, 30 pemeriksaan CI lulus |
 | PR B: Photos.sqlite - Asset Changes | Dapunta | [abrignoni/iLEAPP#3112](https://github.com/abrignoni/iLEAPP/pull/3112): **Di-merge ke `main` iLEAPP pada 13 Desember 2026, 21.59 WIB** (merge commit `3626b6a`), dengan perubahan dari maintainer. 30 pemeriksaan CI lulus |
-| PR C: pesan log versi | Dapunta | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123): dikirim, menunggu pemeriksaan otomatis dan review |
-| Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7) terisi |
+| PR C: pesan log versi | Dapunta | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123): **Di-merge ke `main` iLEAPP pada 14 Desember 2026, 21.57 WIB** (merge commit `dfaeca6`), dengan tambahan dari maintainer. 30 pemeriksaan CI lulus |
+| Laporan (README ini) | Berdua | Bagian Tamam dan bagian Dapunta (bagian 7 dan 8) terisi |
 
 Rencana kerja lengkap, termasuk spesifikasi kolom dan semua perintah, ada di [RENCANA_KERJA.md](RENCANA_KERJA.md).
 
@@ -36,7 +36,7 @@ Instruksi dosen: membuat atau memperbaiki parser di ALEAPP/iLEAPP, mengirim pull
 
 Kelompok 3 mendapat artefak `Photos.sqlite` dan `Syndication.photoslibrary`, dengan masalah "Unsupported version ... iOS 15.0.2" di log iLEAPP.
 
-Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan riwayat perubahan yang belum dibaca iLEAPP. Kami membuat dua parser untuk riwayat itu, masing-masing dikirim sebagai pull request terpisah, dan keduanya sudah di-merge ke iLEAPP: PR A (Change History, #3111) dan PR B (Asset Changes, #3112). PR ketiga (#3123) memperjelas pesan "Unsupported version" itu sendiri, supaya pesannya menyebut versi iOS yang dibaca setiap modul dan tidak terbaca seperti kegagalan.
+Hasil analisis: pesan itu bukan kegagalan parse, tetapi kedua database menyimpan riwayat perubahan yang belum dibaca iLEAPP. Kami membuat dua parser untuk riwayat itu, masing-masing dikirim sebagai pull request terpisah, dan keduanya sudah di-merge ke iLEAPP: PR A (Change History, #3111) dan PR B (Asset Changes, #3112). PR ketiga (#3123) memperjelas pesan "Unsupported version" itu sendiri, supaya pesannya menyebut versi iOS yang dibaca setiap modul dan tidak terbaca seperti kegagalan. PR ini juga sudah di-merge, dan maintainer menerapkan format pesan yang sama ke semua modul Photos.
 
 ## 2. Dataset dan integritas
 
@@ -534,7 +534,8 @@ Screenshot lain untuk bagian ini (hash dataset, tabel sumber, report, pencocokan
 |---|---|
 | Pull request | [abrignoni/iLEAPP#3123](https://github.com/abrignoni/iLEAPP/pull/3123) |
 | Branch | `DapuntaRatya:fix/photos-version-message`, dibuat dari `upstream/main` (`52531fa`) |
-| Commit | `9f378b4` |
+| Status | **Di-merge** 14 Desember 2026, 21.57 WIB, merge commit `dfaeca6` |
+| Commit kami | `49781e7` (isi sama dengan `9f378b4`, hanya identitas author yang diganti, lihat 8.4) |
 | File diubah | 8 modul `scripts/artifacts/Ph*.py` (50 baris diganti) |
 | File baru | `admin/test/scripts/test_photos_version_messages.py` (95 baris) |
 | Deskripsi PR | [PR_C_DESKRIPSI.md](PR_C_DESKRIPSI.md) |
@@ -562,7 +563,7 @@ Aturan perubahan:
 | `Ph126iOS26REFforAssetAnalysis.py` | 6 | 3 | iOS 26 to 27 |
 | **Total** | **33** | **17** | |
 
-Branch PR C berisi satu commit (`9f378b4`) dengan 9 file: 8 modul yang diubah dan satu file tes baru.
+Branch PR C berisi satu commit (`49781e7`) dengan 9 file: 8 modul yang diubah dan satu file tes baru.
 
 ![Branch, commit, dan daftar file yang diubah di PR C](SS/C-01.png)
 
@@ -613,7 +614,7 @@ Log lengkap: [tes_PR_C.txt](dokumentasi/log/tes_PR_C.txt).
 
 ![Hasil tes unit dan pylint untuk PR C](SS/C-05.png)
 
-Masih ada 26 modul lain di iLEAPP yang memakai pesan "Unsupported version". Modul tersebut di luar lingkup PR C dan dibiarkan untuk perubahan terpisah.
+Saat PR dikirim, masih ada 26 modul Photos lain yang memakai pesan "Unsupported version". Kami membiarkannya di luar lingkup PR C. Maintainer kemudian mengubah ke-26 modul itu di PR yang sama sebelum merge (bagian 8.5).
 
 ### 8.4 Status PR
 
@@ -623,12 +624,34 @@ Waktu dalam WIB, 14 Desember 2026.
 |---|---|
 | 01.57 | Commit `9f378b4` dibuat di branch `fix/photos-version-message`, berbasis `upstream/main` terbaru (`52531fa`), lalu di-push ke fork `DapuntaRatya/iLEAPP` |
 | 01.58 | PR [#3123](https://github.com/abrignoni/iLEAPP/pull/3123) dibuka ke `abrignoni/iLEAPP` |
+| 02.04 | Pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot memberi label `mac-review`, `fixture-needed`, dan `needs-test-data` |
+| 02.49 | Commit di-amend menjadi `49781e7` supaya tercatat atas akun `DapuntaRatya` (isi tidak berubah), lalu di-push ulang. Pemeriksaan otomatis berjalan ulang dan 30 dari 30 lulus |
+| 21.45 | Maintainer menambahkan commit `f7eaf29` ke branch PR (bagian 8.5) |
+| 21.57 | PR di-merge oleh `abrignoni` ke `main` iLEAPP (merge commit `dfaeca6`) |
 
 Saat PR dibuka, pemeriksaan otomatis langsung berjalan dan GitHub menyatakan PR bisa di-merge tanpa konflik.
 
-Pada 14 Desember 2026 pukul 02.37 WIB, 30 dari 30 pemeriksaan otomatis lulus dan pemeriksaan Mac oleh maintainer selesai tanpa temuan. Bot iLEAPP meminta data uji untuk modul yang diubah. Menurut bot itu sendiri, permintaan ini tidak menghalangi review: untuk tujuh modul, maintainer dapat membuat data uji dari image miliknya, sedangkan image kami (iOS 15) tidak memiliki data untuk Ph126. PR masih menunggu review maintainer.
+Bot iLEAPP meminta data uji untuk modul yang diubah. Menurut bot itu sendiri, permintaan ini tidak menghalangi review: untuk tujuh modul, maintainer dapat membuat data uji dari image miliknya, sedangkan image kami (iOS 15) tidak memiliki data untuk Ph126. PR di-merge tanpa data uji tambahan, dan label `fixture-needed` serta `needs-test-data` tetap terpasang.
 
-Screenshot halaman PR #3123 (C-06) diambil setelah ada review dari maintainer. Cara mengambil semua screenshot bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
+**PR C sudah di-merge** ke `main` repository resmi iLEAPP pada 14 Desember 2026 pukul 21.57 WIB (14.57 UTC). Tidak ada review tertulis atau komentar baris dari maintainer.
+
+![Halaman PR #3123 berstatus Merged](SS/C-06.png)
+
+Cara mengambil semua screenshot bagian ini tercantum di [SS/DAFTAR_SS_PR_C.md](SS/DAFTAR_SS_PR_C.md).
+
+### 8.5 Perubahan oleh maintainer sebelum merge
+
+Sebelum merge, maintainer menambahkan satu commit, `f7eaf29` "Use the clear version message in the other Photos modules", yang mengubah 28 file:
+
+| | Versi yang kami kirim | Versi yang di-merge |
+|---|---|---|
+| Modul dengan pesan baru | 8 | 34 (8 dari kami dan 26 dari maintainer, termasuk Ph050 dan Ph095) |
+| Baris pesan yang diubah | 33 | 92 (menurut deskripsi PR yang diedit maintainer) |
+| Tes `test_photos_version_messages.py` | Memeriksa bahwa 8 modul dan 17 fungsi tercakup | Tes per fungsi tetap; tes kedua diganti menjadi pemeriksaan bahwa tidak ada modul Photos yang masih memakai pesan lama |
+| Tes lain | Tidak diubah | `test_ph050_syndication_diagnostics.py` disesuaikan dengan pesan baru Ph050.2 |
+| Total PR | 9 file, +145 -50 | 36 file, +255 -160 |
+
+Deskripsi PR juga diedit maintainer supaya sesuai dengan cakupan baru. Format pesan yang kami usulkan dipakai apa adanya untuk semua modul tambahan.
 
 ## 9. Kenapa PR A dan PR B tidak bentrok
 
@@ -663,6 +686,7 @@ Risiko yang tersisa bukan soal Git: reviewer bisa saja meminta kedua modul digab
 - iOS dapat memangkas riwayat lama. Tidak adanya catatan Delete tidak membuktikan foto tidak pernah dihapus.
 - Dataset ini tidak punya catatan penghapusan foto, sehingga kami hanya bisa menguji perilaku untuk foto terhapus dengan database buatan. Kolom khusus Delete di versi yang di-merge ditambahkan dan diuji maintainer pada image lain.
 - Versi PR B yang di-merge hanya melaporkan Insert dan Delete. Baris Update ada di database tetapi tidak ditampilkan, karena isi perubahannya belum bisa dijelaskan.
+- Untuk PR C, kami hanya menjalankan 8 modul kami pada image iOS 15.0.2. Pesan pada 26 modul tambahan dari maintainer tidak kami jalankan sendiri.
 
 ## 11. Kontribusi anggota
 
